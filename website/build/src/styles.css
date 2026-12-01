@@ -207,14 +207,18 @@ main>section{position:relative}
 .feature-inner{display:grid;gap:clamp(24px,5vw,56px);align-items:center}
 .feature-copy{display:grid;gap:.9rem;justify-items:start}
 .feature-copy p:not(.kicker){color:var(--ink-2);max-width:26rem}
-.feature-food{display:grid;gap:12px;align-items:end}
+.feature-food{display:grid;gap:12px;align-items:start}
 .feature-food-2{grid-template-columns:1fr 1fr}
 .feature-food-3{grid-template-columns:repeat(3,1fr)}
-.feature-food figure{display:grid;gap:.5rem;justify-items:center;text-align:center}
-.feature-food a{display:block;width:100%;transition:transform .35s var(--spring)}
+.feature-food figure{display:grid;grid-template-rows:auto minmax(2.5em,auto);gap:.5rem;justify-items:center;width:100%;min-width:0;text-align:center}
+.feature-food a{position:relative;display:block;width:100%;transition:transform .35s var(--spring)}
 .feature-food a:hover,.feature-food a:active{transform:translateY(-8px) rotate(-1.5deg)}
-.feature-food img{width:100%;height:auto;max-height:300px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 16px 14px var(--photo-shadow))}
+.feature-food img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 14px var(--photo-shadow))}
 .feature-food figcaption{font-size:.84rem;font-weight:500;color:var(--ink-2);line-height:1.25}
+.feature-croffles .feature-food a{aspect-ratio:1/.62}
+.feature-croffles .feature-food img{inset:8% 6%;width:88%;height:84%;object-position:center}
+.feature-cups .feature-food a{aspect-ratio:2/3}
+.feature-waffles .feature-food a{aspect-ratio:1}
 
 /* story */
 .story{background:var(--bg)}
@@ -300,13 +304,14 @@ main>section{position:relative}
 .card{position:relative;display:grid;grid-template-rows:auto 1fr;gap:.7rem;align-content:start;cursor:pointer;transition:transform .3s var(--spring)}
 .card-hit{position:relative;display:block;width:100%;border-radius:var(--radius);-webkit-tap-highlight-color:transparent}
 .card-photo{position:relative;display:block;aspect-ratio:1/.84;margin-top:14%;border-radius:var(--radius);background:var(--plate);transition:background-color .3s,box-shadow .3s,transform .3s var(--spring)}
-.card-photo img{position:absolute;left:5%;bottom:7%;width:90%;height:110%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 9px var(--photo-shadow));transition:transform .45s var(--spring)}
-.card-cup .card-photo{aspect-ratio:1/1.02;margin-top:18%}
-.card-cup .card-photo img{height:114%}
+.card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 9px var(--photo-shadow));transition:transform .45s var(--spring)}
+.card-cup .card-photo{aspect-ratio:2/3;margin-top:14%}
 .card-croffle .card-photo{aspect-ratio:1/.62;margin-top:8%}
-.card-croffle .card-photo img{height:112%;bottom:9%}
+.card-croffle .card-photo img{inset:8% 6%;width:88%;height:84%;object-position:center}
+/* The retained sweet-potato photo has a tight crop rather than the new canvas. */
+#menu-item-sweet-potato-cream-bingsu .card-photo img{inset:auto 0 4.75%;height:90.5%}
 .card-hot .card-photo{margin-top:6%}
-.card-hot .card-photo img{height:98%;bottom:5%}
+.card-hot .card-photo img{inset:auto;left:5%;bottom:5%;width:90%;height:98%}
 .card:hover .card-photo img,.card.is-lifted .card-photo img{transform:translateY(-5%) scale(1.05)}
 .card.is-lifted{z-index:2}
 .card.is-lifted .card-photo{box-shadow:var(--shadow-2);transform:translateY(-4px)}
@@ -336,6 +341,9 @@ main>section{position:relative}
 .soon-grid-wide .soon-card{grid-template-columns:1fr minmax(130px,46%)}
 .soon-card source{display:none}
 .soon-card img{width:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 12px 10px var(--photo-shadow))}
+.soon-grid-wide .soon-card img{aspect-ratio:1;max-height:none;object-position:center;align-self:center}
+/* Match the safe margin of the seven newly framed waffle photos. */
+#waffles img[src="/assets/waffles/banana-fudge-heath-flat.webp"],#waffles img[src="/assets/waffles/dubai-chocolate-strawberry-flat.webp"]{padding:6%}
 
 /* toppings */
 .toppings{padding-bottom:clamp(40px,8vw,80px)}
