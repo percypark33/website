@@ -764,7 +764,7 @@ Object.assign(window.MENU.cupBingsu.flavors.find(f=>f.name==="Biscoff Viet Coffe
 window.MENU.cupBingsu.flavors.forEach(f=>{f.name=f.name.replace(/ Cup$/, "");f.name=(f.name==="Matcha Red Bean Crunch"?"Matcha Red Bean":f.name)+" Cup";});
 
 // Owner Coming Soon replacement, 2026-11-01.
-window.MENU.bingsu.upcoming=window.MENU.bingsu.upcoming.map(f=>f.name==="Milk & Honeycomb"?{...f,name:"Honeycomb x2",price:18.99,ing:"100% organic raw honeycomb · Honeycomb cereal · two graham bear crackers",comingSoon:true}:f);
+window.MENU.bingsu.upcoming=window.MENU.bingsu.upcoming.map(f=>f.name==="Milk & Honeycomb"?{...f,name:"Honeycomb x2",price:18.99,ing:"100% organic raw honeycomb · Honeycomb cereal · Graham cracker",comingSoon:true}:f);
 
 window.MENU.bingsu.flavors=window.MENU.bingsu.flavors.map(f=>f.name==="Milk & Honeycomb"?{...window.MENU.bingsu.upcoming.find(x=>x.name==="Honeycomb x2")}:f);
 window.MENU.bingsu.rotationOrder=window.MENU.bingsu.rotationOrder.map(n=>n==="Milk & Honeycomb"?"Honeycomb x2":n);
