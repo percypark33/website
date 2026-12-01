@@ -303,13 +303,11 @@ main>section{position:relative}
 
 .card{position:relative;display:grid;grid-template-rows:auto 1fr;gap:.7rem;align-content:start;cursor:pointer;transition:transform .3s var(--spring)}
 .card-hit{position:relative;display:block;width:100%;border-radius:var(--radius);-webkit-tap-highlight-color:transparent}
-.card-photo{position:relative;display:block;aspect-ratio:1/.84;margin-top:14%;border-radius:var(--radius);background:var(--plate);transition:background-color .3s,box-shadow .3s,transform .3s var(--spring)}
+.card-photo{position:relative;display:block;aspect-ratio:1;margin-top:14%;border-radius:var(--radius);background:var(--plate);transition:background-color .3s,box-shadow .3s,transform .3s var(--spring)}
 .card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 9px var(--photo-shadow));transition:transform .45s var(--spring)}
 .card-cup .card-photo{aspect-ratio:2/3;margin-top:14%}
 .card-croffle .card-photo{aspect-ratio:1/.62;margin-top:8%}
 .card-croffle .card-photo img{inset:8% 6%;width:88%;height:84%;object-position:center}
-/* The retained sweet-potato photo has a tight crop rather than the new canvas. */
-#menu-item-sweet-potato-cream-bingsu .card-photo img{inset:auto 0 4.75%;height:90.5%}
 .card-hot .card-photo{margin-top:6%}
 .card-hot .card-photo img{inset:auto;left:5%;bottom:5%;width:90%;height:98%}
 .card:hover .card-photo img,.card.is-lifted .card-photo img{transform:translateY(-5%) scale(1.05)}
