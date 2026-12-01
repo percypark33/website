@@ -305,40 +305,40 @@
    ]
   },
   "/assets/croffles/biscoff.png|feature": {
-   "w": 1536,
-   "h": 849,
+   "w": 2498,
+   "h": 1387,
    "variants": [
     {
      "w": 320,
-     "url": "/assets/site/img/biscoff-7029db64-320.webp",
-     "bytes": 19338
+     "url": "/assets/site/img/biscoff-1cb8b9a4-320.webp",
+     "bytes": 15826
     },
     {
      "w": 480,
-     "url": "/assets/site/img/biscoff-7029db64-480.webp",
-     "bytes": 37208
+     "url": "/assets/site/img/biscoff-1cb8b9a4-480.webp",
+     "bytes": 27724
     },
     {
      "w": 720,
-     "url": "/assets/site/img/biscoff-7029db64-720.webp",
-     "bytes": 72246
+     "url": "/assets/site/img/biscoff-1cb8b9a4-720.webp",
+     "bytes": 49758
     }
    ],
    "avif": [
     {
      "w": 320,
-     "url": "/assets/site/img/biscoff-7029db64-320.avif",
-     "bytes": 11541
+     "url": "/assets/site/img/biscoff-1cb8b9a4-320.avif",
+     "bytes": 10631
     },
     {
      "w": 480,
-     "url": "/assets/site/img/biscoff-7029db64-480.avif",
-     "bytes": 21919
+     "url": "/assets/site/img/biscoff-1cb8b9a4-480.avif",
+     "bytes": 18313
     },
     {
      "w": 720,
-     "url": "/assets/site/img/biscoff-7029db64-720.avif",
-     "bytes": 42413
+     "url": "/assets/site/img/biscoff-1cb8b9a4-720.avif",
+     "bytes": 32739
     }
    ]
   },
@@ -1855,78 +1855,78 @@
    ]
   },
   "/assets/croffles/injeolmi.png|card": {
-   "w": 1527,
-   "h": 825,
+   "w": 2394,
+   "h": 1327,
    "variants": [
     {
      "w": 320,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-320.webp",
-     "bytes": 22642
+     "url": "/assets/site/img/injeolmi-49ea029a-320.webp",
+     "bytes": 17810
     },
     {
      "w": 480,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-480.webp",
-     "bytes": 44890
+     "url": "/assets/site/img/injeolmi-49ea029a-480.webp",
+     "bytes": 32318
     },
     {
      "w": 720,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-720.webp",
-     "bytes": 94102
+     "url": "/assets/site/img/injeolmi-49ea029a-720.webp",
+     "bytes": 58624
     }
    ],
    "avif": [
     {
      "w": 320,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-320.avif",
-     "bytes": 11975
+     "url": "/assets/site/img/injeolmi-49ea029a-320.avif",
+     "bytes": 12057
     },
     {
      "w": 480,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-480.avif",
-     "bytes": 23209
+     "url": "/assets/site/img/injeolmi-49ea029a-480.avif",
+     "bytes": 21314
     },
     {
      "w": 720,
-     "url": "/assets/site/img/injeolmi-4fccf7ad-720.avif",
-     "bytes": 47438
+     "url": "/assets/site/img/injeolmi-49ea029a-720.avif",
+     "bytes": 38460
     }
    ]
   },
   "/assets/croffles/biscoff.png|card": {
-   "w": 1536,
-   "h": 849,
+   "w": 2498,
+   "h": 1387,
    "variants": [
     {
      "w": 320,
-     "url": "/assets/site/img/biscoff-7029db64-320.webp",
-     "bytes": 19338
+     "url": "/assets/site/img/biscoff-1cb8b9a4-320.webp",
+     "bytes": 15826
     },
     {
      "w": 480,
-     "url": "/assets/site/img/biscoff-7029db64-480.webp",
-     "bytes": 37208
+     "url": "/assets/site/img/biscoff-1cb8b9a4-480.webp",
+     "bytes": 27724
     },
     {
      "w": 720,
-     "url": "/assets/site/img/biscoff-7029db64-720.webp",
-     "bytes": 72246
+     "url": "/assets/site/img/biscoff-1cb8b9a4-720.webp",
+     "bytes": 49758
     }
    ],
    "avif": [
     {
      "w": 320,
-     "url": "/assets/site/img/biscoff-7029db64-320.avif",
-     "bytes": 11541
+     "url": "/assets/site/img/biscoff-1cb8b9a4-320.avif",
+     "bytes": 10631
     },
     {
      "w": 480,
-     "url": "/assets/site/img/biscoff-7029db64-480.avif",
-     "bytes": 21919
+     "url": "/assets/site/img/biscoff-1cb8b9a4-480.avif",
+     "bytes": 18313
     },
     {
      "w": 720,
-     "url": "/assets/site/img/biscoff-7029db64-720.avif",
-     "bytes": 42413
+     "url": "/assets/site/img/biscoff-1cb8b9a4-720.avif",
+     "bytes": 32739
     }
    ]
   },
@@ -2007,40 +2007,40 @@
    ]
   },
   "/assets/croffles/plain-powdered-sugar-20261025.png|card": {
-   "w": 1536,
-   "h": 873,
+   "w": 2106,
+   "h": 1098,
    "variants": [
     {
      "w": 320,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-320.webp",
-     "bytes": 23812
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-320.webp",
+     "bytes": 15892
     },
     {
      "w": 480,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-480.webp",
-     "bytes": 49434
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-480.webp",
+     "bytes": 28156
     },
     {
      "w": 720,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-720.webp",
-     "bytes": 105092
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-720.webp",
+     "bytes": 49238
     }
    ],
    "avif": [
     {
      "w": 320,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-320.avif",
-     "bytes": 13218
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-320.avif",
+     "bytes": 10299
     },
     {
      "w": 480,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-480.avif",
-     "bytes": 26767
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-480.avif",
+     "bytes": 18083
     },
     {
      "w": 720,
-     "url": "/assets/site/img/plain-powdered-sugar-20261025-9c18cc2f-720.avif",
-     "bytes": 55989
+     "url": "/assets/site/img/plain-powdered-sugar-20261025-de6cb64e-720.avif",
+     "bytes": 31268
     }
    ]
   },
@@ -3003,6 +3003,44 @@
      "w": 720,
      "url": "/assets/site/img/shine-muscat-yogurt-mochi-20261124-d4b748f1-720.avif",
      "bytes": 37568
+    }
+   ]
+  },
+  "/assets/croffles/injeolmi.png|feature": {
+   "w": 2394,
+   "h": 1327,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/injeolmi-49ea029a-320.webp",
+     "bytes": 17810
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/injeolmi-49ea029a-480.webp",
+     "bytes": 32318
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/injeolmi-49ea029a-720.webp",
+     "bytes": 58624
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/injeolmi-49ea029a-320.avif",
+     "bytes": 12057
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/injeolmi-49ea029a-480.avif",
+     "bytes": 21314
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/injeolmi-49ea029a-720.avif",
+     "bytes": 38460
     }
    ]
   }
