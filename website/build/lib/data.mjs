@@ -47,7 +47,7 @@ export function nearest(name, names) {
 
 const TOPPING_GROUPS = {
   finish: new Set(['condensed-milk', 'honey-drizzle', 'tajin', 'injeolmi-powder']),
-  sweet: new Set(['cream-top', 'coconut-jelly', 'mochi', 'red-beans', 'ice-cream-vanilla', 'ice-cream-yogurt', 'cheesecake-bites', 'brownie-bites', 'cookie-dough-bites', 'sprinkles'])
+  sweet: new Set(['cream-top', 'coconut-jelly', 'mochi', 'red-beans', 'ice-cream-vanilla', 'cheesecake-bites', 'brownie-bites', 'cookie-dough-bites', 'sprinkles'])
 };
 
 export function loadSite(root) {

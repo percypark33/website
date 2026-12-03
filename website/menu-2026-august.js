@@ -533,7 +533,7 @@ window.MENU = {
             "en": "Premium Ice Cream Scoop",
             "opts": [
               "Vanilla",
-              "Yogurt"
+              "Green Tea"
             ]
           },
           {
