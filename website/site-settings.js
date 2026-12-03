@@ -50,7 +50,6 @@ window.SITE_SETTINGS = {
   menuEdits: {
     "Injeolmi Croffle": { price: 7.99 },
     "Biscoff Caramel Croffle": { price: 8.99 },
-    "Cookies and Cream Croffle": { hidden: true },
     "Dubai Strawberry Croffle": { hidden: true },
     "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 16.99 },
     "Lychee Heaven": { price: 17.99, bestseller: true },
