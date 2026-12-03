@@ -456,12 +456,12 @@ export function menu(ctx) {
   const W = site.SETTINGS.wafflesSoon || {};
   const waffles = W.show ? (W.items || []) : [];
   const soonGrid = (S, items, wide) => `<div class="soon-grid${wide ? ' soon-grid-wide' : ''}">${items.map(i => `<div class="soon-card">
-      <div><span class="tag tag-soon">${t(S.badge)}</span><h3>${t(i.name)}</h3>${site.showPrices && i.price ? `<p class="soon-options">${t(i.price)}</p>` : ''}<p>${t(i.text)}</p></div>
+      <div>${(i.badge ?? S.badge) ? `<span class="tag tag-soon">${t(i.badge ?? S.badge)}</span>` : ''}<h3>${t(i.name)}</h3>${site.showPrices && i.price ? `<p class="soon-options">${t(i.price)}</p>` : ''}<p>${t(i.text)}</p></div>
       ${img(i.photo, 'feature', { alt: ta(i.alt), sizes: '(max-width: 720px) 40vw, 220px' })}
     </div>`).join('')}</div>`;
   const soonSection = (id, S, items, wide) => items.length ? `<section class="group wrap" id="${id}" aria-labelledby="h-${id}">
     <h2 id="h-${id}">${t(S.title)}</h2>
-    ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
+${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
     ${id === 'waffles' ? ['Classic', 'Special'].map(group => `<h3 class="group-sub">${t(group)}</h3>${soonGrid(S, items.filter(i => i.group === group), wide)}`).join('') : soonGrid(S, items, wide)}
   </section>` : '';
   const groups = [['menu-classic', 'Classic', site.groups.classic], ['menu-special', 'Special', site.groups.special], ['menu-half-half', 'Fruit Half & Half', site.groups['half-half']]];

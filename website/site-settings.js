@@ -173,8 +173,9 @@ window.SITE_SETTINGS = {
     show: true,
     badge: "Coming Soon",
     title: "Drinks",
-    blurb: "Pink coconut water topped with our house-made fruit cream.",
+    blurb: "",
     items: [
+      { name: "Single-Origin Hand Dripped Iced Coffee", price: "$5.99", badge: "", text: "Single-origin beans picked and hand dripped by the owner. Served over ice, 16 oz.", photo: "/assets/drinks/iced-cold-brew-20261021.png", alt: "Black iced coffee in a clear cup" },
       {
         name: "Strawberry Coconut Cloud",
         text: "Pink coconut water · house-made strawberry cream",

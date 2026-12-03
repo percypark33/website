@@ -3,6 +3,9 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  'Single-Origin Hand Dripped Iced Coffee': '싱글 오리진 핸드드립 아이스커피',
+  'Single-origin beans picked and hand dripped by the owner. Served over ice, 16 oz.': '사장님이 직접 고른 싱글 오리진 원두로 내린 핸드드립 아이스커피입니다. 16온스.',
+  'Black iced coffee in a clear cup': '투명한 컵에 담긴 블랙 아이스커피',
   'Viet Toffee Cup': '베트남 커피 토피 컵',
   '#1 Bestseller': '판매 1위',
   'Serves 2–4 per bowl.': '한 그릇에 2~4인분입니다.',
