@@ -468,7 +468,7 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
   const showTaiyaki = site.taiyaki.length > 0;
   const showFood = showTaiyaki || M.show;
   const cats = [...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
-  const tabs = [['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings'], ['fruit', 'Extra Fruit']];
+  const tabs = [['fruit', 'Extra Fruit'], ['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings']];
   const topping = item => `<li class="topping" data-group="${item.group}">${item.photo ? img(item.photo, 'icon', { alt: '', sizes: '84px' }) : ''}<span>${t(item.en)}</span>${site.showPrices && item.price !== null ? `<small>${item.price === 0 ? t("Free") : "+" + e(money(item.price))}</small>` : ''}</li>`;
   ctx.ko[' '] = ' ';
   for (const item of [...site.toppings, ...site.extraFruit]) ctx.ko[item.en] = item.ko; // the owner's own Korean topping names
@@ -511,8 +511,8 @@ ${showFood ? `  <section class="group wrap" id="food" aria-labelledby="h-food">
     <h2 id="h-toppings">${t('20+ toppings to choose from.')}</h2>
     <p class="group-lead">${t(site.toppingsMeta.servingNote)}</p>
     <div class="tabs" role="tablist" aria-label="${ta('Topping categories')}">${tabs.map(([id, label], i) => `<button class="tab" role="tab" type="button" id="tab-${id}" aria-controls="topping-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${id}">${t(label)}</button>`).join('')}</div>
-    <div id="topping-panel" role="tabpanel" aria-labelledby="tab-crunch" data-topping-panel>
-      <div class="fruit-note" data-group="fruit" hidden><p class="kicker">${t('A little extra fruit')}</p><h3>${t('Add fruit.')}</h3><p>${t(site.toppingsMeta.fruitNote)}</p></div>
+    <div id="topping-panel" role="tabpanel" aria-labelledby="tab-fruit" data-topping-panel>
+      <div class="fruit-note" data-group="fruit"><h3>${t('Add a whole fruit layer')}</h3><p>${t(site.toppingsMeta.fruitNote)}</p></div>
       <ul class="topping-grid">${site.toppings.map(topping).join('')}${site.extraFruit.map(topping).join('')}</ul>
       <p class="topping-note" data-serving-note>${t(site.MENU.toppings.freeNote)}</p>
     </div>

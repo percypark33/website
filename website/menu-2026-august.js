@@ -458,7 +458,7 @@ window.MENU = {
   toppings: {
     "note": "Available with any menu item",
     "freeNote": "Sprinkles are free.",
-    "servingNote": "Choose toppings for any menu item. All toppings are served on the side.",
+    "servingNote": "All other toppings are served on the side.",
     "tiers": [
       {
         "price": "1",
@@ -565,7 +565,7 @@ window.MENU = {
      not with the topping boxes. */
   extraFruit: {
     "title": "Extra fruit",
-    "note": "Extra fruit is served on the side.",
+    "note": "We add a whole layer of your chosen fruit and syrup in the middle of your bingsu.",
     "items": [
       {
         "en": "Strawberry",

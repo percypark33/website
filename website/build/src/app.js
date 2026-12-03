@@ -399,7 +399,7 @@
       else return;
       event.preventDefault(); select(order[i], true);
     });
-    select('crunch');
+    select(tabs[0].dataset.tab);
   }
 
   /* ---------- live stock from Square (SOLD OUT / FEW LEFT) ---------- */

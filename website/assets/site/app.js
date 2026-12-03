@@ -381,7 +381,7 @@ else if (event.key === 'End') i = order.length - 1;
 else return;
 event.preventDefault(); select(order[i], true);
 });
-select('crunch');
+select(tabs[0].dataset.tab);
 }
 /* ---------- live stock from Square (SOLD OUT / FEW LEFT) ---------- */
 const norm = text => String(text || '').toLowerCase().replace(/bingsu|bingsoo|premium|shaved ice|snow/g, ' ').replace(/[^a-z0-9가-힣]+/g, ' ').trim();
