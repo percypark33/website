@@ -175,7 +175,7 @@ window.SITE_SETTINGS = {
     title: "Drinks",
     blurb: "",
     items: [
-      { name: "Single-Origin Hand Dripped Iced Coffee", price: "$5.99", badge: "", text: "Single-origin beans picked and hand dripped by the owner. Served over ice, 16 oz.", photo: "/assets/drinks/iced-cold-brew-20261021.png", alt: "Black iced coffee in a clear cup" },
+      { name: "Single-Origin Hand Dripped Iced Coffee", price: "$5.99", badge: "Available now", text: "Single-origin beans picked and hand dripped by the owner. Served over ice, 16 oz.", photo: "/assets/drinks/iced-cold-brew-20261021.png", alt: "Black iced coffee in a clear cup" },
       {
         name: "Strawberry Coconut Cloud",
         text: "Pink coconut water · house-made strawberry cream",

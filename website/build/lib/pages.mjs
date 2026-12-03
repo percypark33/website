@@ -456,7 +456,7 @@ export function menu(ctx) {
   const W = site.SETTINGS.wafflesSoon || {};
   const waffles = W.show ? (W.items || []) : [];
   const soonGrid = (S, items, wide) => `<div class="soon-grid${wide ? ' soon-grid-wide' : ''}">${items.map(i => `<div class="soon-card">
-      <div>${(i.badge ?? S.badge) ? `<span class="tag tag-soon">${t(i.badge ?? S.badge)}</span>` : ''}<h3>${t(i.name)}</h3>${site.showPrices && i.price ? `<p class="soon-options">${t(i.price)}</p>` : ''}<p>${t(i.text)}</p></div>
+      <div>${(i.badge ?? S.badge) ? `<span class="tag ${i.badge === 'Available now' ? 'tag-new' : 'tag-soon'}">${t(i.badge ?? S.badge)}</span>` : ''}<h3>${t(i.name)}</h3>${site.showPrices && i.price ? `<p class="soon-options">${t(i.price)}</p>` : ''}<p>${t(i.text)}</p></div>
       ${img(i.photo, 'feature', { alt: ta(i.alt), sizes: '(max-width: 720px) 40vw, 220px' })}
     </div>`).join('')}</div>`;
   const soonSection = (id, S, items, wide) => items.length ? `<section class="group wrap" id="${id}" aria-labelledby="h-${id}">

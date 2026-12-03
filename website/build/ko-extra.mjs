@@ -3,6 +3,7 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  'Available now': '판매 중',
   'Add a whole fruit layer': '과일 한 층 추가',
   'We add a whole layer of your chosen fruit and syrup in the middle of your bingsu.': '선택하신 과일과 시럽을 빙수 중간에 한 층 가득 넣어 드립니다.',
   'All other toppings are served on the side.': '그 밖의 토핑은 따로 제공됩니다.',
