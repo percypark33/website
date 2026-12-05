@@ -3043,6 +3043,538 @@
      "bytes": 38460
     }
    ]
+  },
+  "/assets/glass-bowls/shine-muscat-aloe-bingsu.webp|hero": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 480,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-480.webp",
+     "bytes": 13276
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-720.webp",
+     "bytes": 22118
+    },
+    {
+     "w": 1080,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-1080.webp",
+     "bytes": 38392
+    }
+   ],
+   "avif": [
+    {
+     "w": 480,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-480.avif",
+     "bytes": 11427
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-720.avif",
+     "bytes": 18840
+    },
+    {
+     "w": 1080,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-1080.avif",
+     "bytes": 30902
+    }
+   ]
+  },
+  "/assets/glass-bowls/mango.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-d7e3f165-320.webp",
+     "bytes": 9148
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-d7e3f165-480.webp",
+     "bytes": 15286
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-d7e3f165-720.webp",
+     "bytes": 26138
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-d7e3f165-320.avif",
+     "bytes": 7261
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-d7e3f165-480.avif",
+     "bytes": 11404
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-d7e3f165-720.avif",
+     "bytes": 19170
+    }
+   ]
+  },
+  "/assets/glass-bowls/cookies-and-cream.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-320.webp",
+     "bytes": 12832
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-480.webp",
+     "bytes": 23424
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-720.webp",
+     "bytes": 42800
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-320.avif",
+     "bytes": 8537
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-480.avif",
+     "bytes": 15003
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cookies-and-cream-ddf92fed-720.avif",
+     "bytes": 27848
+    }
+   ]
+  },
+  "/assets/glass-bowls/injeolmi.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-320.webp",
+     "bytes": 11710
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-480.webp",
+     "bytes": 20972
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-720.webp",
+     "bytes": 37306
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-320.avif",
+     "bytes": 8438
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-480.avif",
+     "bytes": 14089
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/injeolmi-aeec6f3c-720.avif",
+     "bytes": 24886
+    }
+   ]
+  },
+  "/assets/glass-bowls/strawberry.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/strawberry-112a3dcd-320.webp",
+     "bytes": 10702
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/strawberry-112a3dcd-480.webp",
+     "bytes": 18052
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/strawberry-112a3dcd-720.webp",
+     "bytes": 30250
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/strawberry-112a3dcd-320.avif",
+     "bytes": 7310
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/strawberry-112a3dcd-480.avif",
+     "bytes": 11740
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/strawberry-112a3dcd-720.avif",
+     "bytes": 20030
+    }
+   ]
+  },
+  "/assets/glass-bowls/black-sesame.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/black-sesame-a751e001-320.webp",
+     "bytes": 12296
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/black-sesame-a751e001-480.webp",
+     "bytes": 22612
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/black-sesame-a751e001-720.webp",
+     "bytes": 41706
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/black-sesame-a751e001-320.avif",
+     "bytes": 8494
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/black-sesame-a751e001-480.avif",
+     "bytes": 14633
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/black-sesame-a751e001-720.avif",
+     "bytes": 26893
+    }
+   ]
+  },
+  "/assets/glass-bowls/lychee-heaven.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-320.webp",
+     "bytes": 8764
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-480.webp",
+     "bytes": 14632
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-720.webp",
+     "bytes": 24514
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-320.avif",
+     "bytes": 6967
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-480.avif",
+     "bytes": 10969
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/lychee-heaven-3d56fc81-720.avif",
+     "bytes": 18250
+    }
+   ]
+  },
+  "/assets/glass-bowls/matcha-strawberry-biscoff.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-320.webp",
+     "bytes": 12544
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-480.webp",
+     "bytes": 22252
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-720.webp",
+     "bytes": 38672
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-320.avif",
+     "bytes": 8292
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-480.avif",
+     "bytes": 14167
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/matcha-strawberry-biscoff-be458246-720.avif",
+     "bytes": 25192
+    }
+   ]
+  },
+  "/assets/glass-bowls/shine-muscat-aloe-bingsu.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-320.webp",
+     "bytes": 8740
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-480.webp",
+     "bytes": 13276
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-720.webp",
+     "bytes": 22118
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-320.avif",
+     "bytes": 6903
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-480.avif",
+     "bytes": 11427
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/shine-muscat-aloe-bingsu-06d385f9-720.avif",
+     "bytes": 18840
+    }
+   ]
+  },
+  "/assets/glass-bowls/honeycomb-x2.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-320.webp",
+     "bytes": 11336
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-480.webp",
+     "bytes": 19012
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-720.webp",
+     "bytes": 32542
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-320.avif",
+     "bytes": 7936
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-480.avif",
+     "bytes": 13015
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/honeycomb-x2-1a1b76dd-720.avif",
+     "bytes": 22002
+    }
+   ]
+  },
+  "/assets/glass-bowls/mango-strawberry.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-strawberry-7e066993-320.webp",
+     "bytes": 10932
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-strawberry-7e066993-480.webp",
+     "bytes": 18806
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-strawberry-7e066993-720.webp",
+     "bytes": 31702
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-strawberry-7e066993-320.avif",
+     "bytes": 7803
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-strawberry-7e066993-480.avif",
+     "bytes": 12936
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-strawberry-7e066993-720.avif",
+     "bytes": 22244
+    }
+   ]
+  },
+  "/assets/glass-bowls/mango-lychee.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-320.webp",
+     "bytes": 9434
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-480.webp",
+     "bytes": 15740
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-720.webp",
+     "bytes": 27210
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-320.avif",
+     "bytes": 7376
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-480.avif",
+     "bytes": 11861
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/mango-lychee-e0f1e0ce-720.avif",
+     "bytes": 19732
+    }
+   ]
+  },
+  "/assets/glass-bowls/strawberry-shine-muscat.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-320.webp",
+     "bytes": 10332
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-480.webp",
+     "bytes": 17058
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-720.webp",
+     "bytes": 29332
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-320.avif",
+     "bytes": 7622
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-480.avif",
+     "bytes": 12302
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/strawberry-shine-muscat-88dca2aa-720.avif",
+     "bytes": 21177
+    }
+   ]
+  },
+  "/assets/glass-bowls/lychee-shine-muscat.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-320.webp",
+     "bytes": 8834
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-480.webp",
+     "bytes": 14826
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-720.webp",
+     "bytes": 25298
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-320.avif",
+     "bytes": 6999
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-480.avif",
+     "bytes": 11135
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/lychee-shine-muscat-593cd386-720.avif",
+     "bytes": 18773
+    }
+   ]
   }
  },
  "logos": {

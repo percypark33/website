@@ -52,7 +52,9 @@ def process(entry):
     image = Image.open(file)
     has_alpha = image.mode in ('RGBA', 'LA', 'P')
     image = image.convert('RGBA' if has_alpha else 'RGB')
-    if role in TRIM and has_alpha:
+    # Glass-bowl exports already share a rim width and baseline. Trimming each
+    # silhouette here would make taller toppings shrink the bowl on the menu.
+    if role in TRIM and has_alpha and not src.startswith('/assets/glass-bowls/'):
         # Trim to the food itself. Faint see-through edges (soft shadows) are ignored when finding
         # the edge, so every item ends up the same visual size; a small margin keeps the shadow.
         alpha = np.asarray(image)[..., 3]
