@@ -30,7 +30,7 @@ window.SITE_SETTINGS = {
     item: "Shine Muscat Aloe Bingsu",
     label: "New at Sweet Snow",
     title: "Shine Muscat Aloe",
-    text: "Juicy Korean Shine Muscats, aloe vera, and green grape yogurt syrup over our premium milk snow. Finished with yogurt ice cream."
+    text: "Juicy Korean Shine Muscats, aloe vera, and green grape yogurt syrup over our premium milk snow. Finished with premium vanilla ice cream."
   },
 
   /* ---- PRICES ------------------------------------------------
@@ -52,14 +52,14 @@ window.SITE_SETTINGS = {
     "Biscoff Caramel Croffle": { price: 8.99 },
     "Dubai Strawberry Croffle": { hidden: true },
     "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 16.99 },
-    "Lychee Heaven": { price: 17.99, bestseller: true },
+    "Lychee Heaven": { price: 17.99, bestseller: true, ing: "Milk base · Lychee · Lychee syrup · Lychee popping boba · Toasted coconut flakes · Coconut jelly · Mochi · Premium vanilla ice cream" },
     "Mango": { bestseller: true },
     "Mango & Strawberry": { bestseller: true },
-    "Shine Muscat Aloe Bingsu": { price: 17.99, isNew: true },
+    "Shine Muscat Aloe Bingsu": { price: 17.99, isNew: true, ing: "Milk base · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     "Sweet Potato Cream Bingsu": { price: 15.99 },
-    "Lychee & Shine Muscat": { price: 18.99 },
-    "Mango & Lychee": { price: 17.99 },
-    "Strawberry & Shine Muscat": { price: 17.99 },
+    "Lychee & Shine Muscat": { price: 18.99, ing: "Milk base · Lychee · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
+    "Mango & Lychee": { price: 17.99, ing: "Milk base · Fresh mango · Lychee · Fruit syrups · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
+    "Strawberry & Shine Muscat": { price: 17.99, ing: "Milk base · Fresh strawberries · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     // Off the menu for now (owner, 2026-11-22). Delete these lines to bring them back.
     "Viet Coffee Cup": { name: "Viet Toffee Cup" },
     "Strawberry Mango Popping Candy Cup": { hidden: true },
@@ -124,7 +124,7 @@ window.SITE_SETTINGS = {
   bowlOrder: ["Mango", "Cookies and Cream", "Injeolmi", "Strawberry", "Black Sesame",
     "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Honeycomb x2", "Sweet Potato Cream Bingsu",
     "Mango & Strawberry", "Mango & Lychee", "Strawberry & Shine Muscat", "Lychee & Shine Muscat"],
-  cupOrder: ["Cookies and Cream Cup", "Mango Jelly Cup", "Matcha Red Bean Cup", "Injeolmi Jollypong Cup", "Viet Toffee Cup", "Biscoff Caramel Cup"],
+  cupOrder: ["Cookies and Cream Cup", "Mango Jelly Cup", "Injeolmi Jollypong Cup", "Matcha Red Bean Cup", "Viet Toffee Cup", "Biscoff Caramel Cup"],
   homeCroffles: ["Injeolmi Croffle", "Biscoff Caramel Croffle"],
   homeCups: ["Mango Jelly Cup", "Injeolmi Jollypong Cup", "Cookies and Cream Cup"],
   /* Three waffles shown on the home page, by their names in wafflesSoon below.
@@ -175,6 +175,7 @@ window.SITE_SETTINGS = {
     blurb: "",
     items: [
       { name: "Single-Origin Hand Dripped Iced Coffee", price: "$5.99", badge: "Available now", text: "Single-origin beans picked and hand dripped by the owner. Served over ice, 16 oz.", photo: "/assets/drinks/iced-cold-brew-20261021.png", alt: "Black iced coffee in a clear cup" },
+      { name: "Japanese Melon Float", price: "$6.99", text: "Melon syrup, Perrier and premium vanilla ice cream.", photo: "/assets/drinks/melon-float-20261021.png", alt: "Melon soda topped with vanilla ice cream" },
       {
         name: "Strawberry Coconut Cloud",
         text: "Pink coconut water · house-made strawberry cream",

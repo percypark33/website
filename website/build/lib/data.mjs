@@ -140,8 +140,7 @@ export function loadSite(root) {
   }));
   toppings.push({ key: 'animal-crackers', en: 'Animal Crackers (1 bag)', ko: '동물 모양 크래커 (1봉)', photo: null, price: 1.50, group: 'crunch' });
   toppings.push(
-    { key: 'reeses-pieces', en: 'Reese’s Pieces', ko: '리세스 피시스', photo: null, price: 1, group: 'crunch' },
-    { key: 'm-and-ms', en: 'M&M’s', ko: '엠앤엠즈', photo: null, price: 1, group: 'crunch' },
+    { key: 'jolly-pong', en: 'Jolly Pong', ko: '죠리퐁', photo: null, price: toppingPrice('Jolly Pong'), group: 'crunch' },
     { key: 'ice-cream-green-tea', en: 'Green Tea Ice Cream', ko: '녹차 아이스크림', photo: null, price: 2, group: 'sweet' }
   );
   const fruitPrice = Object.fromEntries((MENU.extraFruit?.items || []).map(i => [i.en.toLowerCase(), price(i.price)]));

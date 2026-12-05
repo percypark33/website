@@ -116,6 +116,7 @@ function card(ctx, item, eager = false) {
   const role = 'card';
   const { t, ta, img, site } = ctx;
   const parts = item.ing.split(item.kind === 'croffle' ? /,\s*/ : /\s*·\s*/).filter(Boolean);
+  for (const part of parts) ta(part); // The ingredient dialog translates each line separately.
   const alt = item.kind === 'cup' ? item.name + ' bingsu' : item.kind === 'hot' ? item.name + ' mini taiyaki' : item.preview ? item.name + ' — serving preview' : item.name;
   const sizes = CARD_SIZES;
   return `<article class="card card-${item.kind}${item.comingSoon ? ' is-soon' : ''}" id="${item.id}" data-name="${e(item.name)}" data-inventory-name="${e(item.inventoryName)}" data-kind="${item.kind}" data-ing="${e(parts.join('|'))}"${item.note ? ` data-note="${e(item.note)}"` : ''}${site.showPrices && item.price !== null ? ` data-price="${e(money(item.price))}"` : ''}>
@@ -468,7 +469,7 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
   const showTaiyaki = site.taiyaki.length > 0;
   const showFood = showTaiyaki || M.show;
   const cats = [...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
-  const tabs = [['fruit', 'Extra Fruit'], ['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings']];
+  const tabs = [['fruit', 'Add Fruit Layer'], ['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings']];
   const topping = item => `<li class="topping" data-group="${item.group}">${item.photo ? img(item.photo, 'icon', { alt: '', sizes: '84px' }) : ''}<span>${t(item.en)}</span>${site.showPrices && item.price !== null ? `<small>${item.price === 0 ? t("Free") : "+" + e(money(item.price))}</small>` : ''}</li>`;
   ctx.ko[' '] = ' ';
   for (const item of [...site.toppings, ...site.extraFruit]) ctx.ko[item.en] = item.ko; // the owner's own Korean topping names

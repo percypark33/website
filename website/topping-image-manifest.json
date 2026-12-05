@@ -28,13 +28,6 @@
     "visualDescription": "Tiny vivid rainbow cereal crisps, playful and sharply textured."
   },
   {
-    "key": "cereal-fruit-loops",
-    "en": "Fruit Loops",
-    "ko": "후르츠 루프",
-    "category": "cereal",
-    "visualDescription": "Bright ring-shaped cereal pieces in saturated rainbow colors."
-  },
-  {
     "key": "cereal-corn-flakes",
     "en": "Corn Flakes",
     "ko": "콘플레이크",
@@ -89,13 +82,6 @@
     "ko": "구운 코코넛 플레이크",
     "category": "topping",
     "visualDescription": "Cream and lightly browned coconut ribbons, thin and curled."
-  },
-  {
-    "key": "coconut-flakes",
-    "en": "Coconut Flakes",
-    "ko": "코코넛 플레이크",
-    "category": "topping",
-    "visualDescription": "Fresh white coconut shavings with soft fibrous texture."
   },
   {
     "key": "coconut-jelly",
@@ -161,32 +147,11 @@
     "visualDescription": "Dense dark chocolate brownie cubes with fudgy centers."
   },
   {
-    "key": "crushed-pistachios",
-    "en": "Crushed Pistachios",
-    "ko": "피스타치오 크럼",
-    "category": "topping",
-    "visualDescription": "Vivid green pistachio pieces with toasted tan flecks."
-  },
-  {
     "key": "cookie-dough-bites",
     "en": "Cookie Dough Bites",
     "ko": "쿠키도우 바이트",
     "category": "topping",
     "visualDescription": "Small golden cookie-dough nuggets with chocolate specks."
-  },
-  {
-    "key": "organic-cacao-nibs",
-    "en": "Organic Cacao Nibs",
-    "ko": "유기농 카카오 닙스",
-    "category": "topping",
-    "visualDescription": "Angular dark cacao nibs with a dry, crunchy texture."
-  },
-  {
-    "key": "organic-freeze-dried-strawberry",
-    "en": "Organic Freeze-Dried Strawberry",
-    "ko": "유기농 동결건조 딸기",
-    "category": "topping",
-    "visualDescription": "Crisp ruby strawberry pieces with porous freeze-dried texture."
   },
   {
     "key": "sprinkles",
@@ -215,12 +180,5 @@
     "ko": "추가 망고",
     "category": "extra-fruit",
     "visualDescription": "Fresh golden mango cubes with juicy translucent edges."
-  },
-  {
-    "key": "extra-fruit-banana",
-    "en": "Extra Banana",
-    "ko": "추가 바나나",
-    "category": "extra-fruit",
-    "visualDescription": "Fresh pale cream banana slices with natural centers."
   }
 ]

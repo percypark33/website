@@ -458,7 +458,7 @@ window.MENU = {
   toppings: {
     "note": "Available with any menu item",
     "freeNote": "Sprinkles are free.",
-    "servingNote": "All other toppings are served on the side.",
+    "servingNote": "Fruit layers and House Cream Top are available for full-size bowls. Other toppings are served on the side.",
     "tiers": [
       {
         "price": "1",
@@ -467,10 +467,12 @@ window.MENU = {
             "en": "Cereal",
             "opts": [
               "Fruity Pebbles",
-              "Fruit Loops",
               "Corn Flakes",
               "Cinnamon Toast Crunch"
             ]
+          },
+          {
+            "en": "Jolly Pong"
           },
           {
             "en": "Condensed Milk"
@@ -489,9 +491,6 @@ window.MENU = {
           },
           {
             "en": "Toasted Coconut Flakes"
-          },
-          {
-            "en": "Coconut Flakes"
           },
           {
             "en": "Coconut Jelly"
@@ -543,16 +542,7 @@ window.MENU = {
             "en": "Brownie Bites"
           },
           {
-            "en": "Crushed Pistachios"
-          },
-          {
             "en": "Cookie Dough Bites"
-          },
-          {
-            "en": "Organic Cacao Nibs"
-          },
-          {
-            "en": "Organic Freeze-Dried Strawberry"
           }
         ]
       }
@@ -565,15 +555,11 @@ window.MENU = {
      not with the topping boxes. */
   extraFruit: {
     "title": "Extra fruit",
-    "note": "We add a whole layer of your chosen fruit and syrup in the middle of your bingsu.",
+    "note": "Add a full layer of mango or strawberry with syrup in the middle of any full-size bowl.",
     "items": [
       {
         "en": "Strawberry",
         "price": "3"
-      },
-      {
-        "en": "Banana",
-        "price": null
       },
       {
         "en": "Mango",
