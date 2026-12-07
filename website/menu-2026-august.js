@@ -27,28 +27,28 @@ window.MENU = {
     {
       name: "Strawberry Milk Cream Cheesecake", kind: "bingsu", price: 18.99,
       ing: "Strawberry milk snow · Condensed milk layers · Cream top · Fresh strawberry · Cheesecake bites",
-      photo: "/assets/strawberry-season/cheesecake.jpg"
+      photo: "/assets/strawberry-season/cheesecake.webp"
     },
     {
       name: "Strawberry Milk Yogurt Crunch", kind: "bingsu", price: 16.99,
       ing: "Strawberry milk snow · Corn flakes in the middle · Granola · Chocolate chips · Fresh strawberry",
-      photo: "/assets/strawberry-season/crunch.jpg"
+      photo: "/assets/strawberry-season/crunch.webp"
     },
     {
       name: "Strawberry Milk Cup", kind: "cup", price: null,
       ing: "Strawberry milk snow · Fresh strawberry · Condensed milk layers",
       note: "Add a cream top for $0.99.",
-      photo: "/assets/strawberry-season/cup.jpg"
+      photo: "/assets/strawberry-season/cup.webp"
     },
     {
       name: "Premium Dark Chocolate Strawberry Mochi", kind: "mochi", price: null,
       ing: "Soft mochi wrapped around a dark chocolate–covered strawberry",
-      photo: "/assets/strawberry-season/dark-mochi.jpg"
+      photo: "/assets/strawberry-season/dark-mochi.webp"
     },
     {
       name: "Premium Dubai Chocolate Strawberry Mochi", kind: "mochi", price: null,
       ing: "Soft mochi wrapped around a strawberry with chocolate, pistachio cream and crisp kataifi",
-      photo: "/assets/strawberry-season/dubai-mochi.jpg"
+      photo: "/assets/strawberry-season/dubai-mochi.webp"
     }
   ],
 

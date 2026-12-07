@@ -520,11 +520,9 @@ main>section{position:relative}
 .season-feature-inner{display:grid;gap:28px;align-items:center}
 .season-feature .kicker,.season-menu .kicker{color:#9a2848}
 .season-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.5vw,20px)}
-.season-photo-pair a,.season-menu .card-photo{display:block;border-radius:var(--radius);overflow:hidden;background:#f8dce0;aspect-ratio:1}
-.season-photo-pair img{width:100%;height:100%;object-fit:cover;display:block}
-.season-menu .card-photo{margin-top:0}
-.season-menu .card-photo img{filter:none}
-.season-menu .card:hover .card-photo img{transform:scale(1.025)}
+.season-photo-pair a{display:block;border-radius:var(--radius);aspect-ratio:1}
+.season-photo-pair img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 9px var(--photo-shadow))}
+.season-menu .card-photo{aspect-ratio:1}
 .season-menu .card-note{color:#782139}
 @media(min-width:760px){.season-feature-inner{grid-template-columns:.82fr 1.18fr;gap:clamp(24px,5vw,78px)}}
 @media(min-width:1080px){.season-menu .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
