@@ -423,6 +423,7 @@
         if (cardEl.classList.contains('is-soon')) continue;
         let best = null, bestScore = 50;
         for (const square of stock) {
+          if (cardEl.hasAttribute('data-exact-inventory') && norm(cardEl.dataset.inventoryName) !== norm(square.name)) continue;
           const n = Math.max(score(cardEl.dataset.name, cardEl.dataset.kind, square), score(cardEl.dataset.inventoryName, cardEl.dataset.kind, square));
           if (n > bestScore) { bestScore = n; best = square; }
         }

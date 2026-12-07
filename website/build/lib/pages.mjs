@@ -119,7 +119,7 @@ function card(ctx, item, eager = false) {
   for (const part of parts) ta(part); // The ingredient dialog translates each line separately.
   const alt = item.kind === 'cup' ? item.name + ' bingsu' : item.kind === 'hot' ? item.name + ' mini taiyaki' : item.preview ? item.name + ' — serving preview' : item.name;
   const sizes = CARD_SIZES;
-  return `<article class="card card-${item.kind}${item.comingSoon ? ' is-soon' : ''}" id="${item.id}" data-name="${e(item.name)}" data-inventory-name="${e(item.inventoryName)}" data-kind="${item.kind}" data-ing="${e(parts.join('|'))}"${item.note ? ` data-note="${e(item.note)}"` : ''}${site.showPrices && item.price !== null ? ` data-price="${e(money(item.price))}"` : ''}>
+  return `<article class="card card-${item.kind}${item.comingSoon ? ' is-soon' : ''}" id="${item.id}" data-name="${e(item.name)}" data-inventory-name="${e(item.inventoryName)}"${item.exactInventory ? ' data-exact-inventory' : ''} data-kind="${item.kind}" data-ing="${e(parts.join('|'))}"${item.note ? ` data-note="${e(item.note)}"` : ''}${site.showPrices && item.price !== null ? ` data-price="${e(money(item.price))}"` : ''}>
   <button class="card-hit" type="button" aria-haspopup="dialog" aria-label="${ta('Show ingredients for ' + item.name)}">
     <span class="card-photo">${img(item.photo, role, { alt: ta(alt), sizes, eager })}</span>
   </button>
@@ -414,10 +414,27 @@ function findTeaser(ctx) {
 </section>`;
 }
 
+function homeStrawberrySeason(ctx) {
+  const { site, t, ta, img } = ctx;
+  if (!site.strawberrySeason.length) return '';
+  const photos = site.strawberrySeason.filter(item =>
+    item.name === 'Strawberry Milk Cream Cheesecake' || item.name === 'Premium Dubai Chocolate Strawberry Mochi');
+  return `<section class="season-feature" aria-labelledby="season-home-title"><div class="wrap season-feature-inner">
+    <div class="feature-copy">
+      <p class="kicker">${t('Limited time')}</p>
+      <h2 id="season-home-title">${t('Strawberry Season')}</h2>
+      <p>${t('Strawberry milk bingsu, a cup layered with fresh strawberry, and chocolate strawberry mochi.')}</p>
+      <a class="link" href="/menu#strawberry-season">${t('See the seasonal menu')}${ICON.arrow}</a>
+    </div>
+    <div class="season-photo-pair">${photos.map(item => `<a href="/menu#${item.id}" aria-label="${ta(item.name)}">${img(item.photo, 'card', { alt: ta(item.name), sizes: '(max-width: 700px) 43vw, 280px' })}</a>`).join('')}</div>
+  </div></section>`;
+}
+
 export function home(ctx) {
   return `${header(ctx, 'home')}
 <main id="main">
 ${hero(ctx)}
+${homeStrawberrySeason(ctx)}
 ${build(ctx)}
 ${features(ctx)}${ctx.cateringHome ? ctx.cateringHome() : ''}
 ${storyTeaser(ctx)}
@@ -468,7 +485,7 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
   const groups = [['menu-classic', 'Classic', site.groups.classic], ['menu-special', 'Special', site.groups.special], ['menu-half-half', 'Fruit Half & Half', site.groups['half-half']]];
   const showTaiyaki = site.taiyaki.length > 0;
   const showFood = showTaiyaki || M.show;
-  const cats = [...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
+  const cats = [...(site.strawberrySeason.length ? [['strawberry-season', 'Strawberry Season']] : []), ...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
   const tabs = [['fruit', 'Add Fruit Layer'], ['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings']];
   const topping = item => `<li class="topping" data-group="${item.group}">${item.photo ? img(item.photo, 'icon', { alt: '', sizes: '84px' }) : ''}<span>${t(item.en)}</span>${site.showPrices && item.price !== null ? `<small>${item.price === 0 ? t("Free") : "+" + e(money(item.price))}</small>` : ''}</li>`;
   ctx.ko[' '] = ' ';
@@ -480,10 +497,14 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
     <p class="lead">${t('Korean bingsu, cup bingsu and croffles in Garden Grove. Explore the flavors below, then check today’s availability when you order online.')}</p>
   </header>
   <nav class="cats" aria-label="${ta('Menu categories')}" data-cats><div class="cats-track wrap">${cats.map(([id, label]) => `<a href="#${id}">${t(label)}</a>`).join('')}</div></nav>
+  ${site.strawberrySeason.length ? `<section class="group wrap season-menu" id="strawberry-season" aria-labelledby="h-strawberry-season">
+    <p class="kicker">${t('Limited time')}</p><h2 id="h-strawberry-season">${t('Strawberry Season')}</h2>
+    <div class="grid">${site.strawberrySeason.map((item, n) => card(ctx, item, n < 2)).join('')}</div>
+  </section>` : ''}
   ${groups.map(([id, label, items]) => `<section class="group wrap" id="${id}" aria-labelledby="h-${id}">
     <h2 id="h-${id}">${t(label)}</h2>
     <p class="group-lead">${t('Serves 2–4 per bowl.')}</p>
-    <div class="grid">${items.map((i, n) => card(ctx, i, id === 'menu-classic' && n < 2)).join('')}</div>
+    <div class="grid">${items.map((i, n) => card(ctx, i, !site.strawberrySeason.length && id === 'menu-classic' && n < 2)).join('')}</div>
   </section>`).join('\n  ')}
   <section class="group wrap" id="single-cups" aria-labelledby="h-cups">
     <h2 id="h-cups">${t(site.cupMeta.title)}</h2>
@@ -630,6 +651,7 @@ export function menuSchema(site) {
   return {
     '@context': 'https://schema.org', '@type': 'Menu', '@id': SITE + '/menu#menu', url: SITE + '/menu', name: 'Sweet Snow Menu', inLanguage: 'en',
     hasMenuSection: [
+      ...(site.strawberrySeason.length ? [section('Strawberry Season', site.strawberrySeason.map(plain))] : []),
       section('Classic Bingsu', live(site.groups.classic).map(bowl)), section('Special Bingsu', live(site.groups.special).map(bowl)),
       section('Fruit Half & Half', live(site.groups['half-half']).map(bowl)), section('Cup Bingsu', live(site.cups).map(plain)),
       section('Croffles', live(site.croffles).map(plain)),

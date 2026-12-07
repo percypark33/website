@@ -62,6 +62,10 @@ export function loadSite(root) {
   const price = value => (value === null || value === undefined || value === '' ? null : Number(value));
   const abs = p => (p ? (p.startsWith('/') ? p : '/' + p) : null);
 
+  const strawberrySeason = (MENU.strawberrySeason || []).map(item => ({
+    ...item, id: 'menu-item-' + slug(item.name), inventoryName: item.name, exactInventory: true
+  }));
+
   /* ---- bowls ---- */
   const B = MENU.bingsu;
   const halfNames = B.halfAndHalfOrder || [];
@@ -161,7 +165,7 @@ export function loadSite(root) {
   const pick = (names, label) => (names || []).map(n => byName(n) || (warnings.push(`site-settings.js → ${label}: no menu item is called "${n}".`), null)).filter(Boolean);
 
   return {
-    MENU, SETTINGS, ART, warnings,
+    MENU, SETTINGS, ART, warnings, strawberrySeason,
     groups: {
       classic: orderedBowls.filter(i => i.category === 'classic'),
       special: orderedBowls.filter(i => i.category === 'special'),

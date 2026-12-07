@@ -185,8 +185,9 @@ src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1"
     const page = pageSet[key];
     const preload = ['<link rel="preload" as="font" type="font/woff2" href="/assets/site/fonts/hahmlet.woff2" crossorigin>'];
     if (key === 'story' || page.design === 'diary') preload.push('<link rel="preload" as="font" type="font/woff2" href="/assets/site/fonts/gaegu-700.woff2" crossorigin>');
-    if (key === 'menu' && site.groups.classic[0]) {
-      const entry = manifest.images[site.groups.classic[0].photo + '|card'];
+    const firstMenuItem = site.strawberrySeason[0] || site.groups.classic[0];
+    if (key === 'menu' && firstMenuItem) {
+      const entry = manifest.images[firstMenuItem.photo + '|card'];
       if (entry) preload.push(preloadImage(entry, pages.CARD_SIZES));
     }
     if (key === 'home') {

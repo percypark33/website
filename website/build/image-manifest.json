@@ -3575,6 +3575,196 @@
      "bytes": 18773
     }
    ]
+  },
+  "/assets/strawberry-season/cheesecake.jpg|card": {
+   "w": 1024,
+   "h": 1024,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cheesecake-6663d5d0-320.webp",
+     "bytes": 8504
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cheesecake-6663d5d0-480.webp",
+     "bytes": 16160
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cheesecake-6663d5d0-720.webp",
+     "bytes": 30822
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cheesecake-6663d5d0-320.avif",
+     "bytes": 5950
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cheesecake-6663d5d0-480.avif",
+     "bytes": 11171
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cheesecake-6663d5d0-720.avif",
+     "bytes": 21170
+    }
+   ]
+  },
+  "/assets/strawberry-season/crunch.jpg|card": {
+   "w": 1024,
+   "h": 1024,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/crunch-d6af6d43-320.webp",
+     "bytes": 14306
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/crunch-d6af6d43-480.webp",
+     "bytes": 26980
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/crunch-d6af6d43-720.webp",
+     "bytes": 48156
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/crunch-d6af6d43-320.avif",
+     "bytes": 8967
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/crunch-d6af6d43-480.avif",
+     "bytes": 16817
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/crunch-d6af6d43-720.avif",
+     "bytes": 30351
+    }
+   ]
+  },
+  "/assets/strawberry-season/cup.jpg|card": {
+   "w": 1024,
+   "h": 1024,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cup-20c66237-320.webp",
+     "bytes": 6282
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cup-20c66237-480.webp",
+     "bytes": 11800
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cup-20c66237-720.webp",
+     "bytes": 21802
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cup-20c66237-320.avif",
+     "bytes": 4680
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cup-20c66237-480.avif",
+     "bytes": 8591
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cup-20c66237-720.avif",
+     "bytes": 15597
+    }
+   ]
+  },
+  "/assets/strawberry-season/dark-mochi.jpg|card": {
+   "w": 1024,
+   "h": 1024,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/dark-mochi-6c14287c-320.webp",
+     "bytes": 5320
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/dark-mochi-6c14287c-480.webp",
+     "bytes": 9720
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/dark-mochi-6c14287c-720.webp",
+     "bytes": 17666
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/dark-mochi-6c14287c-320.avif",
+     "bytes": 3641
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/dark-mochi-6c14287c-480.avif",
+     "bytes": 6432
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/dark-mochi-6c14287c-720.avif",
+     "bytes": 12627
+    }
+   ]
+  },
+  "/assets/strawberry-season/dubai-mochi.jpg|card": {
+   "w": 1024,
+   "h": 1024,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/dubai-mochi-531f4044-320.webp",
+     "bytes": 6430
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/dubai-mochi-531f4044-480.webp",
+     "bytes": 11436
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/dubai-mochi-531f4044-720.webp",
+     "bytes": 20210
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/dubai-mochi-531f4044-320.avif",
+     "bytes": 4288
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/dubai-mochi-531f4044-480.avif",
+     "bytes": 7343
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/dubai-mochi-531f4044-720.avif",
+     "bytes": 13364
+    }
+   ]
   }
  },
  "logos": {

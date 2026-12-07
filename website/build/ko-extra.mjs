@@ -3,6 +3,21 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  "Strawberry Season": "딸기 시즌",
+  "Limited time": "기간 한정",
+  "See the seasonal menu": "시즌 메뉴 보기",
+  "Strawberry milk bingsu, a cup layered with fresh strawberry, and chocolate strawberry mochi.": "딸기 우유 빙수부터 생딸기를 층층이 담은 컵빙수, 초콜릿 딸기 모찌까지 만나보세요.",
+  "Strawberry milk snow": "딸기 우유 눈꽃",
+  "Condensed milk layers": "층층이 뿌린 연유",
+  "Cream top": "크림 토핑",
+  "Fresh strawberry": "생딸기",
+  "Cheesecake bites": "치즈케이크 조각",
+  "Corn flakes in the middle": "중간층의 콘플레이크",
+  "Granola": "그래놀라",
+  "Chocolate chips": "초콜릿 칩",
+  "Add a cream top for $0.99.": "크림 토핑 추가 +$0.99",
+  "Soft mochi wrapped around a dark chocolate–covered strawberry": "다크 초콜릿을 입힌 딸기를 부드러운 찹쌀떡으로 감쌌어요.",
+  "Soft mochi wrapped around a strawberry with chocolate, pistachio cream and crisp kataifi": "딸기와 초콜릿, 피스타치오 크림, 바삭한 카다이프를 부드러운 찹쌀떡으로 감쌌어요.",
   "Milk base": "우유 베이스",
   "Lychee": "리치",
   "Lychee syrup": "리치 시럽",
