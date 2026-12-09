@@ -112,6 +112,7 @@ window.SITE_SETTINGS = {
 
   /* ---- TAGLINE AND LINKS -------------------------------------- */
   tagline: "Authentic Korean Bingsu",
+  homeHeading: "Korean Bingsu in Garden Grove",
   links: {
     order: "https://cash.app/$sweetsnowus",
     delivery: "https://www.doordash.com/store/sweet-snow-garden-grove-52186263/122031760/",

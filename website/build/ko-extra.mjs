@@ -3,6 +3,7 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  "Korean Bingsu in Garden Grove": "가든그로브에서 만나는 한국 빙수",
   "Strawberry Season": "딸기 시즌",
   "Limited time": "기간 한정",
   "See the seasonal menu": "시즌 메뉴 보기",
