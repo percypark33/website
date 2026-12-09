@@ -24,8 +24,9 @@
     try { return document.referrer ? new URL(document.referrer).origin + "/" : ""; }
     catch (_) { return ""; }
   }
-  // Do not send URL queries, hashes, form text, emails, or other customer details.
+  // Never send raw URL queries, hashes, form text, emails, or other customer details.
   var safePage = window.location.origin + window.location.pathname;
+  var ga4Page = safePage;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag("js", new Date());
@@ -42,6 +43,7 @@
     // Only recognize public campaign links that Sweet Snow actually published.
     // Match the entire tuple; keep arbitrary query values and URLs out of GA4.
     var query = new URLSearchParams(window.location.search);
+    var campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
     var grant = [
       ["instagram", "organic_social", "dec_local_discovery", "find_us_story"],
       ["instagram", "organic_social", "dec_local_discovery", "croffle_coffee_story"],
@@ -50,13 +52,20 @@
       ["google", "organic", "gbp_dec_2026", "biscoff_cup"],
       ["google", "organic", "gbp_dec_2026", "croffle_coffee"]
     ].find(function (r) {
-      return ["utm_source", "utm_medium", "utm_campaign", "utm_content"].every(function (p, i) {
+      return campaignKeys.every(function (p, i) {
         return query.getAll(p).length === 1 && query.get(p) === r[i];
       });
     });
+    // Rebuild the measurement URL from the constants, never from the incoming
+    // query. This lets GA4 read UTMs from page_location without forwarding other data.
+    if (grant) {
+      var approved = new URLSearchParams();
+      campaignKeys.forEach(function (key, i) { approved.set(key, grant[i]); });
+      ga4Page += "?" + approved.toString();
+    }
     var campaign = grant ? { campaign_source: grant[0], campaign_medium: grant[1],
       campaign_name: grant[2], campaign_content: grant[3] } : {};
-    window.gtag("config", measurementId, Object.assign({}, tagOptions, campaign, { send_page_view: true }));
+    window.gtag("config", measurementId, Object.assign({}, tagOptions, campaign, { page_location: ga4Page, send_page_view: true }));
   }
   var script = document.createElement("script");
   script.async = true;
@@ -67,7 +76,7 @@
     // Engagement events are GA4-only so they cannot be interpreted as Ads
     // conversions when an Ads base tag is the only configured destination.
     if (!hasMeasurementId) return;
-    window.gtag("event", name, Object.assign({ send_to: measurementId, page_location: safePage }, values));
+    window.gtag("event", name, Object.assign({ send_to: measurementId, page_location: ga4Page }, values));
   }
   function isPickupDestination(url) {
     return url.protocol === "https:" && url.hostname === "cash.app" &&
