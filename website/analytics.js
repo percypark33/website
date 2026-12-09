@@ -39,7 +39,24 @@
   // conversion; no conversion action has been confirmed for this site.
   if (hasAdsId) window.gtag("config", adsId, tagOptions);
   if (hasMeasurementId) {
-    window.gtag("config", measurementId, Object.assign({}, tagOptions, { send_page_view: true }));
+    // Only recognize public campaign links that Sweet Snow actually published.
+    // Match the entire tuple; keep arbitrary query values and URLs out of GA4.
+    var query = new URLSearchParams(window.location.search);
+    var grant = [
+      ["instagram", "organic_social", "dec_local_discovery", "find_us_story"],
+      ["instagram", "organic_social", "dec_local_discovery", "croffle_coffee_story"],
+      ["google", "organic", "gbp_dec_2026", "featured_menu"],
+      ["google", "organic", "gbp_dec_2026", "find_the_counter"],
+      ["google", "organic", "gbp_dec_2026", "biscoff_cup"],
+      ["google", "organic", "gbp_dec_2026", "croffle_coffee"]
+    ].find(function (r) {
+      return ["utm_source", "utm_medium", "utm_campaign", "utm_content"].every(function (p, i) {
+        return query.getAll(p).length === 1 && query.get(p) === r[i];
+      });
+    });
+    var campaign = grant ? { campaign_source: grant[0], campaign_medium: grant[1],
+      campaign_name: grant[2], campaign_content: grant[3] } : {};
+    window.gtag("config", measurementId, Object.assign({}, tagOptions, campaign, { send_page_view: true }));
   }
   var script = document.createElement("script");
   script.async = true;
