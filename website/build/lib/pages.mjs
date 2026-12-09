@@ -212,8 +212,8 @@ function hero(ctx) {
   return `<section class="hero" id="discover" aria-labelledby="hero-title">
   <div class="hero-inner wrap">
     <div class="hero-copy">
-      <p class="hero-tagline">${t(site.SETTINGS.tagline)}</p>
-      <h1 id="hero-title" class="hero-title" aria-label="${ta(h.title)}" data-words="${e(h.title)}">${words.map(w => `<span>${e(w)}</span>`).join(' ')}</h1>
+      <h1 id="hero-title" class="hero-tagline" style="font-size:clamp(1.15rem,2.2vw,1.7rem);line-height:1.2">${t(site.SETTINGS.homeHeading)}</h1>
+      <h2 class="hero-title" aria-label="${ta(h.title)}" data-words="${e(h.title)}">${words.map(w => `<span>${e(w)}</span>`).join(' ')}</h2>
       ${h.label ? `<p class="chip">${t(h.label)}</p>` : ''}
     </div>
     <div class="hero-stage" data-hero-stage>
