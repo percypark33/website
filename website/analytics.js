@@ -30,6 +30,7 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag("js", new Date());
+  if (hasMeasurementId) window.gtag("set", "send_page_view", false);
   var tagOptions = {
     page_location: safePage,
     page_referrer: referrerOrigin(),
@@ -65,8 +66,9 @@
     }
     var campaign = grant ? { campaign_source: grant[0], campaign_medium: grant[1],
       campaign_name: grant[2], campaign_content: grant[3] } : {};
-    window.gtag("config", measurementId, Object.assign({}, tagOptions, campaign, { page_location: ga4Page, send_page_view: true }));
+    window.gtag("config", measurementId, Object.assign({}, tagOptions, campaign, { page_location: ga4Page, send_page_view: false }));
   }
+  if (hasMeasurementId) event("page_view", {});
   var script = document.createElement("script");
   script.async = true;
   script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(hasAdsId ? adsId : measurementId);
