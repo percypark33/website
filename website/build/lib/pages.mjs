@@ -497,7 +497,7 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
     <p class="lead">${t('Korean bingsu, cup bingsu and croffles in Garden Grove. Explore the flavors below, then check today’s availability when you order online.')}</p>
   </header>
   <nav class="cats" aria-label="${ta('Menu categories')}" data-cats><div class="cats-track wrap">${cats.map(([id, label]) => `<a href="#${id}">${t(label)}</a>`).join('')}</div></nav>
-  ${site.strawberrySeason.length ? `<section class="group wrap season-menu" id="strawberry-season" aria-labelledby="h-strawberry-season">
+${site.strawberrySeason.length ? `<section class="group wrap season-menu" id="strawberry-season" aria-labelledby="h-strawberry-season">
     <p class="kicker">${t('Limited time')}</p><h2 id="h-strawberry-season">${t('Strawberry Season')}</h2>
     <div class="grid">${site.strawberrySeason.map((item, n) => card(ctx, item, n < 2)).join('')}</div>
   </section>` : ''}

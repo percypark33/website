@@ -37,6 +37,7 @@ window.SITE_SETTINGS = {
      false = the website shows no prices.
      true  = show the price next to each item.                   */
   showPrices: true,
+  showStrawberrySeason: false,
 
   /* ---- QUICK MENU EDITS (website only) ------------------------
      One line per change. Remove the // at the start to switch a

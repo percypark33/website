@@ -62,7 +62,8 @@ export function loadSite(root) {
   const price = value => (value === null || value === undefined || value === '' ? null : Number(value));
   const abs = p => (p ? (p.startsWith('/') ? p : '/' + p) : null);
 
-  const strawberrySeason = (MENU.strawberrySeason || []).map(item => ({
+  const seasonalItems = SETTINGS.showStrawberrySeason ? (MENU.strawberrySeason || []) : [];
+  const strawberrySeason = seasonalItems.map(item => ({
     ...item, id: 'menu-item-' + slug(item.name), inventoryName: item.name, exactInventory: true
   }));
 
