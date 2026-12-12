@@ -62,7 +62,7 @@ window.SITE_SETTINGS = {
     "Mango & Lychee": { price: 17.99, ing: "Milk base · Fresh mango · Lychee · Fruit syrups · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
     "Strawberry & Shine Muscat": { price: 17.99, ing: "Milk base · Fresh strawberries · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     // Off the menu for now (owner, 2026-11-22). Delete these lines to bring them back.
-    "Viet Coffee Cup": { name: "Viet Toffee Cup" },
+    "Viet Coffee Cup": { name: "Viet Toffee Cup", hidden: true },
     "Strawberry Mango Popping Candy Cup": { hidden: true },
     "Strawberry Cheesecake Cup": { hidden: true },
     "Strawnana Pie": { hidden: true },
