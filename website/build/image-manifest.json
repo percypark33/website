@@ -3765,6 +3765,44 @@
      "bytes": 22248
     }
    ]
+  },
+  "/assets/glass-bowls/sweet-potato-cream.webp|card": {
+   "w": 1440,
+   "h": 1440,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-320.webp",
+     "bytes": 15926
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-480.webp",
+     "bytes": 29718
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-720.webp",
+     "bytes": 58152
+    }
+   ],
+   "avif": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-320.avif",
+     "bytes": 8114
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-480.avif",
+     "bytes": 14263
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/sweet-potato-cream-e6bcb74e-720.avif",
+     "bytes": 27284
+    }
+   ]
   }
  },
  "logos": {

@@ -218,7 +218,7 @@ window.SITE_SETTINGS = {
     "Strawnana Pie": "/assets/bowl-strawnana-natural.png",
     "Shine Muscat Aloe Bingsu": "/assets/glass-bowls/shine-muscat-aloe-bingsu.webp",
     "Honeycomb x2": "/assets/glass-bowls/honeycomb-x2.webp",
-    "Sweet Potato Cream Bingsu": "/assets/bingsu-tv/sweet-potato-cream-powdered-sugar.webp",
+    "Sweet Potato Cream Bingsu": "/assets/glass-bowls/sweet-potato-cream.webp",
     // Fruit Half & Half
     "Mango & Strawberry": "/assets/glass-bowls/mango-strawberry.webp",
     "Lychee & Shine Muscat": "/assets/glass-bowls/lychee-shine-muscat.webp",
