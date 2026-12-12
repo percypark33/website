@@ -57,7 +57,7 @@ window.SITE_SETTINGS = {
     "Mango": { bestseller: true },
     "Mango & Strawberry": { bestseller: true },
     "Shine Muscat Aloe Bingsu": { price: 17.99, isNew: true, ing: "Milk base · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
-    "Sweet Potato Cream Bingsu": { price: 15.99 },
+    "Sweet Potato Cream Bingsu": { price: 15.99, comingSoon: true, ing: "Milk base · Corn flakes and condensed milk in the middle · Japanese baked sweet potato cream on top · Crushed almonds · Finished with powdered sugar" },
     "Lychee & Shine Muscat": { price: 18.99, ing: "Milk base · Lychee · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
     "Mango & Lychee": { price: 17.99, ing: "Milk base · Fresh mango · Lychee · Fruit syrups · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
     "Strawberry & Shine Muscat": { price: 17.99, ing: "Milk base · Fresh strawberries · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
@@ -124,7 +124,7 @@ window.SITE_SETTINGS = {
   /* ---- HOME PAGE FEATURES -------------------------------------
      The croffles and cups shown on the home page.               */
   bowlOrder: ["Mango", "Cookies and Cream", "Injeolmi", "Strawberry", "Black Sesame",
-    "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Honeycomb x2", "Sweet Potato Cream Bingsu",
+    "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Sweet Potato Cream Bingsu", "Honeycomb x2",
     "Mango & Strawberry", "Mango & Lychee", "Strawberry & Shine Muscat", "Lychee & Shine Muscat"],
   cupOrder: ["Cookies and Cream Cup", "Mango Jelly Cup", "Injeolmi Jollypong Cup", "Matcha Red Bean Cup", "Viet Toffee Cup", "Biscoff Caramel Cup"],
   homeCroffles: ["Injeolmi Croffle", "Biscoff Caramel Croffle"],
@@ -218,7 +218,7 @@ window.SITE_SETTINGS = {
     "Strawnana Pie": "/assets/bowl-strawnana-natural.png",
     "Shine Muscat Aloe Bingsu": "/assets/glass-bowls/shine-muscat-aloe-bingsu.webp",
     "Honeycomb x2": "/assets/glass-bowls/honeycomb-x2.webp",
-    "Sweet Potato Cream Bingsu": "/assets/bingsu-tv/b-sweet-potato-cream.webp",
+    "Sweet Potato Cream Bingsu": "/assets/bingsu-tv/sweet-potato-cream-powdered-sugar.webp",
     // Fruit Half & Half
     "Mango & Strawberry": "/assets/glass-bowls/mango-strawberry.webp",
     "Lychee & Shine Muscat": "/assets/glass-bowls/lychee-shine-muscat.webp",

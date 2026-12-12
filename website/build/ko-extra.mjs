@@ -3,6 +3,9 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  "Corn flakes and condensed milk in the middle": "중간층에 콘플레이크와 연유",
+  "Japanese baked sweet potato cream on top": "맨 위에 일본식 군고구마 크림",
+  "Finished with powdered sugar": "슈거파우더로 마무리",
   "Korean Bingsu in Garden Grove": "가든그로브에서 만나는 한국 빙수",
   "Strawberry Season": "딸기 시즌",
   "Limited time": "기간 한정",
