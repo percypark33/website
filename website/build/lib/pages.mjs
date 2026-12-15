@@ -417,8 +417,8 @@ function findTeaser(ctx) {
 function homeStrawberrySeason(ctx) {
   const { site, t, ta, img } = ctx;
   if (!site.strawberrySeason.length) return '';
-  const photos = site.strawberrySeason.filter(item =>
-    item.name === 'Strawberry Milk Cream Cheesecake' || item.name === 'Premium Dubai Chocolate Strawberry Mochi');
+  const photos = [...site.strawberrySeason, ...site.mochi].filter(item =>
+    item.name === 'Strawberry Milk Cream Cheesecake' || item.photo === '/assets/strawberry-season/dubai-mochi.webp');
   return `<section class="season-feature" aria-labelledby="season-home-title"><div class="wrap season-feature-inner">
     <div class="feature-copy">
       <p class="kicker">${t('Limited time')}</p>
@@ -485,7 +485,7 @@ ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
   const groups = [['menu-classic', 'Classic', site.groups.classic], ['menu-special', 'Special', site.groups.special], ['menu-half-half', 'Fruit Half & Half', site.groups['half-half']]];
   const showTaiyaki = site.taiyaki.length > 0;
   const showFood = showTaiyaki || M.show;
-  const cats = [...(site.strawberrySeason.length ? [['strawberry-season', 'Strawberry Season']] : []), ...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
+  const cats = [...(site.strawberrySeason.length ? [['strawberry-season', 'Strawberry Season']] : []), ...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(site.mochi.length ? [['mochi', 'Mochi']] : []), ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
   const tabs = [['fruit', 'Add Fruit Layer'], ['crunch', 'Crunch'], ['sweet', 'Soft & sweet'], ['finish', 'Sauces & dustings']];
   const topping = item => `<li class="topping" data-group="${item.group}">${item.photo ? img(item.photo, 'icon', { alt: '', sizes: '84px' }) : ''}<span>${t(item.en)}</span>${site.showPrices && item.price !== null ? `<small>${item.price === 0 ? t("Free") : "+" + e(money(item.price))}</small>` : ''}</li>`;
   ctx.ko[' '] = ' ';
@@ -526,6 +526,10 @@ ${showFood ? `  <section class="group wrap" id="food" aria-labelledby="h-food">
     <p class="group-lead">${t('Croissant meets waffle.')}</p>
     <div class="grid grid-wide grid-count-${site.croffles.length}">${site.croffles.map(i => card(ctx, i)).join('')}</div>
   </section>
+  ${site.mochi.length ? `<section class="group wrap" id="mochi" aria-labelledby="h-mochi">
+    <h2 id="h-mochi">${t('House Made Premium Mochi')}</h2>
+    <div class="grid grid-wide">${site.mochi.map(i => card(ctx, i)).join('')}</div>
+  </section>` : ''}
   ${soonSection('waffles', W, waffles, true)}
   ${soonSection('drinks', D, drinks, false)}
   <section class="group toppings wrap" id="toppings" aria-labelledby="h-toppings">
@@ -655,6 +659,7 @@ export function menuSchema(site) {
       section('Classic Bingsu', live(site.groups.classic).map(bowl)), section('Special Bingsu', live(site.groups.special).map(bowl)),
       section('Fruit Half & Half', live(site.groups['half-half']).map(bowl)), section('Cup Bingsu', live(site.cups).map(plain)),
       section('Croffles', live(site.croffles).map(plain)),
+      ...(site.mochi.length ? [section('House Made Premium Mochi', live(site.mochi).map(plain))] : []),
       ...(taiyaki.length ? [section('Mini Taiyaki — 7 pieces', taiyaki)] : [])
     ]
   };

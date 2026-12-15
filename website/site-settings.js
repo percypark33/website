@@ -144,6 +144,13 @@ window.SITE_SETTINGS = {
     alt: "Matcha mochi ice cream in a white bowl with glazed fresh strawberries"
   },
 
+  houseMochi: [
+    { name: "Dark Chocolate Strawberry Mochi", price: 6.99, photo: "/assets/strawberry-season/dark-mochi.webp",
+      ing: "Soft mochi wrapped around a dark chocolate–covered strawberry" },
+    { name: "Dubai Chocolate Strawberry Mochi", price: 7.99, photo: "/assets/strawberry-season/dubai-mochi.webp",
+      ing: "Soft mochi wrapped around a strawberry with chocolate, pistachio cream and crisp kataifi" }
+  ],
+
   /* ---- STUFFED WAFFLES ------------------------------------
      Shown on the menu page under "Waffles". One full-size waffle,
      folded in half around the filling. Change a name or the words

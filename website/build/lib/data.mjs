@@ -63,7 +63,11 @@ export function loadSite(root) {
   const abs = p => (p ? (p.startsWith('/') ? p : '/' + p) : null);
 
   const seasonalItems = SETTINGS.showStrawberrySeason ? (MENU.strawberrySeason || []) : [];
-  const strawberrySeason = seasonalItems.map(item => ({
+  // Keep standalone mochi separate if the seasonal feature returns.
+  const mochi = (SETTINGS.houseMochi || []).map(item => ({
+    ...item, id: 'menu-item-' + slug(item.name), kind: 'mochi', inventoryName: item.name, exactInventory: true
+  }));
+  const strawberrySeason = seasonalItems.filter(item => !mochi.some(m => m.photo === item.photo)).map(item => ({
     ...item, id: 'menu-item-' + slug(item.name), inventoryName: item.name, exactInventory: true
   }));
 
@@ -107,7 +111,7 @@ export function loadSite(root) {
   }));
 
   /* ---- quick edits from site-settings.js ---- */
-  const all = [...bowls, ...cups, ...taiyaki, ...croffles];
+  const all = [...bowls, ...cups, ...taiyaki, ...croffles, ...mochi];
   for (const [name, change] of Object.entries(SETTINGS.menuEdits || {})) {
     const item = all.find(i => i.name === name);
     if (!item) {
@@ -167,6 +171,7 @@ export function loadSite(root) {
 
   return {
     MENU, SETTINGS, ART, warnings, strawberrySeason,
+    mochi: visible(mochi),
     groups: {
       classic: orderedBowls.filter(i => i.category === 'classic'),
       special: orderedBowls.filter(i => i.category === 'special'),
