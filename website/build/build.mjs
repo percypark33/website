@@ -41,10 +41,15 @@ function minifyJs(js) {
 }
 
 function main() {
+  const paused = JSON.parse(read('catering/status.json')).paused === true;
   let site;
   try {
     site = loadSite(ROOT);
     site.catering = catering.loadCatering(ROOT, site);
+    if (paused && site.catering) {
+      site.catering.announce = false;
+      site.catering.home.show = false;
+    }
   } catch (error) {
     console.error('\nThe website was NOT rebuilt.\n' + error.message + '\nFix the file and save again. The live website keeps the last good version.\n');
     process.exit(1);
@@ -109,6 +114,16 @@ function main() {
   const cateringKo = {};
   const rendered = {};
   for (const key of Object.keys(pageSet)) {
+    if (paused && pageSet[key].own) {
+      // Replace even cached build outputs for the preview designs and thank-you page.
+      fs.writeFileSync(path.join(ROOT, pageSet[key].file), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Snow</title><meta http-equiv="refresh" content="0;url=/"></head>
+<body><a href="/">Sweet Snow home</a></body></html>
+`);
+      continue;
+    }
     const ctx = makeContext();
     rendered[key] = { ctx, body: templates[key](ctx) };
     // Catering keeps its Korean words in its own file, so a catering edit never re-publishes the other pages.
@@ -148,7 +163,7 @@ function main() {
     const cateringJs = minifyJs(read('build/src/catering.js'));
     const cateringKoJson = JSON.stringify({ text: cateringKo, blocks: {} });
     fs.writeFileSync(path.join(out, 'catering.js'), cateringJs);
-    fs.writeFileSync(path.join(out, 'ko-catering.json'), cateringKoJson);
+    if (!paused) fs.writeFileSync(path.join(out, 'ko-catering.json'), cateringKoJson);
     const settings = { schedule: site.schedule, ko: `/assets/site/ko-catering.json?v=${hash(cateringKoJson)}` };
     cateringScripts = withForm => scriptsFor(settings, withForm ? `\n<script defer src="/assets/site/catering.js?v=${hash(cateringJs)}"></script>` : '');
     // "Catering" is listed for search engines only once it is announced.
@@ -211,7 +226,8 @@ ${warningBar}${body}
 
   const counts = `${site.groups.classic.length + site.groups.special.length + site.groups['half-half'].length} bowls, ${site.cups.length} cups, ${site.taiyaki.length} mini taiyaki, ${site.croffles.length} croffles, ${site.toppings.length} toppings`;
   console.log(`Built ${Object.values(pageSet).map(p => p.file).join(', ')} — ${counts}. Look: ${look}. Prices ${site.showPrices ? 'shown' : 'hidden'}.`);
-  if (site.catering) console.log(`Catering: "${catering.DESIGNS[site.catering.design].name}" design, ${site.catering.tiers.length} tiers, ${site.catering.menu.length} cup bingsu on the event menu. All three designs are also at /catering/bunny, /catering/cloud and /catering/diary. ${site.catering.announce ? 'Announced: in the menu and the sitemap.' : 'Not announced yet: reachable by link only.'} ${site.catering.tag ? `Tagged "${site.catering.tag}". ` : ''}Home page section: ${site.catering.home.show ? `on${site.catering.home.link ? ', with a link to the catering page' : ', no link'}` : 'off'}.`);
+  if (paused) console.log('Catering paused. Direct pages return home.');
+  else if (site.catering) console.log(`Catering: "${catering.DESIGNS[site.catering.design].name}" design, ${site.catering.tiers.length} tiers, ${site.catering.menu.length} cup bingsu on the event menu. All three designs are also at /catering/bunny, /catering/cloud and /catering/diary. ${site.catering.announce ? 'Announced: in the menu and the sitemap.' : 'Not announced yet: reachable by link only.'} ${site.catering.tag ? `Tagged "${site.catering.tag}". ` : ''}Home page section: ${site.catering.home.show ? `on${site.catering.home.link ? ', with a link to the catering page' : ', no link'}` : 'off'}.`);
   if (site.warnings.length) console.log('\nThings to check:\n' + site.warnings.map(w => '  • ' + w).join('\n'));
 }
 

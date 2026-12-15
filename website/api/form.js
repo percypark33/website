@@ -130,6 +130,14 @@ module.exports = async (req, res) => {
 
   const fields = toFields(await readBody(req), req.headers["content-type"] || "");
   const formName = fields["form-name"] || "menu-idea";
+  if (formName.startsWith("catering-") && require("../catering/status.json").paused === true) {
+    if (wantsJson(req)) {
+      res.statusCode = 503;
+      res.setHeader("Content-Type", "application/json");
+      return res.end(JSON.stringify({ ok: false, error: "Requests are temporarily unavailable." }));
+    }
+    return page(res, 503, "Requests are temporarily unavailable", "Your request was not sent.");
+  }
   const spec = KNOWN_FORMS[formName];
   const json = wantsJson(req);
 
