@@ -18,7 +18,7 @@
     menu: "menu", layers: "how_its_made", extras: "extras", visit: "visit",
     "coming-soon": "coming_soon", cups: "cup_bingsu", ideas: "ideas",
     bingsu: "bingsu", toppings: "toppings", hot: "hot_and_fresh",
-    comingSoon: "coming_soon", vote: "vote", catering: "catering"
+    comingSoon: "coming_soon", vote: "vote"
   };
   function referrerOrigin() {
     try { return document.referrer ? new URL(document.referrer).origin + "/" : ""; }

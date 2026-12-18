@@ -1,14 +1,16 @@
 /* Page templates. Everything here is plain HTML built from the menu file,
    the settings file and the existing story/explainer copy. */
 import { slug } from './data.mjs';
+import { GUIDES, GUIDE_PAGES, hoursTable, visitAnswer, visitGuide } from './guides.mjs';
+export { koreanShavedIce, lateNight, flavorsPrices, orangeCounty, dessertGardenGrove, croffles } from './guides.mjs';
 
 export const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SITE = 'https://www.sweetsnow.org';
-const money = value => (value === null || value === undefined ? '' : '$' + (Number.isInteger(value) ? value : value.toFixed(2)));
+export const money = value => (value === null || value === undefined ? '' : '$' + (Number.isInteger(value) ? value : value.toFixed(2)));
 
 /* ---------- shared pieces ---------- */
 
-const ICON = {
+export const ICON = {
   arrow: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   out: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   close: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -67,6 +69,7 @@ export function footer(ctx, { orderbar = true } = {}) {
     <section aria-labelledby="f-hours"><h2 id="f-hours">${t('Hours')}</h2>${hoursRows(ctx)}<p class="status" data-status></p></section>
     <section aria-labelledby="f-follow"><h2 id="f-follow">${t('Follow along')}</h2><a class="link" href="${e(L.instagram)}" target="_blank" rel="noopener">@${e(handle)}${ICON.out}</a></section>
   </div>
+  <nav class="wrap footer-guides" aria-labelledby="f-guides"><h2 id="f-guides">${t('Guides')}</h2><ul>${GUIDES.map(([href, label]) => `<li><a href="${href}">${t(label)}</a></li>`).join('')}</ul></nav>
   <nav class="wrap footer-links" aria-label="${ta('Footer navigation')}">
     <a href="${e(L.order)}" target="_blank" rel="noopener noreferrer" data-track="order">${ICON.cash}${t('Order online')}</a>
     <a href="${e(L.delivery)}" target="_blank" rel="noopener" data-track="delivery">${ICON.dash}${t('Delivery with DoorDash')}</a>
@@ -88,9 +91,10 @@ function faq(ctx) {
     ['Can I order pickup or delivery?', 'Use Order online to see today’s pickup menu and availability. Delivery is available through our DoorDash link.'],
     ['What are croffles?', 'A croffle is croissant dough cooked in a waffle maker.']
   ];
+  ctx.faqs = items;
   return `<section class="faq wrap" aria-labelledby="faq-title">
   <h2 id="faq-title">${t('A little more about Sweet Snow')}</h2>
-  <div class="faq-list">${items.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join('')}</div>
+  <div class="faq-list">${items.map(([q, a]) => `<details><summary><h3>${t(q)}</h3></summary><p>${t(a)}</p></details>`).join('')}</div>
   <p class="faq-links"><a class="link" href="/visit">${t('Hours & directions')}${ICON.arrow}</a><a class="link" href="${e(L.order)}" target="_blank" rel="noopener noreferrer" data-track="order">${t('Order online')}${ICON.out}</a></p>
 </section>`;
 }
@@ -561,7 +565,7 @@ export function visit(ctx) {
     <div class="find-head">
       <p class="kicker">${t('Come find us')}</p>
       <h1 id="find-title">${t('Visit Sweet Snow in Garden Grove')}</h1>
-      <p class="lead">${t('Enter the food court and walk straight in. You’ll find Sweet Snow inside.')}</p>
+      <p class="lead">${t(visitAnswer(site))}</p>
       <p class="find-actions"><a class="btn btn-primary" href="${e(L.maps)}" target="_blank" rel="noopener" data-track="directions">${ICON.pin}<span>${t('Get directions')}</span></a><span class="status" data-status></span></p>
     </div>
     <ol class="find-steps">
@@ -571,9 +575,10 @@ export function visit(ctx) {
   </section>
   <section class="visit-info wrap" aria-label="${ta('Visit us')}">
     <div><h2>${t('Visit us')}</h2><address>${t(site.brand.venue)}<br>${e(site.brand.street)}<br>${e(site.brand.city)}</address><a class="link" href="${e(L.maps)}" target="_blank" rel="noopener" data-track="directions">${t('Get directions')}${ICON.out}</a></div>
-    <div><h2>${t('Hours')}</h2>${hoursRows(ctx)}</div>
+    <div><h2>${t('Hours')}</h2>${hoursTable(ctx, 'Hours by day')}</div>
     <div><h2>${t('Order online')}</h2><p class="visit-order"><a class="btn btn-primary" href="${e(L.order)}" target="_blank" rel="noopener noreferrer" data-track="order">${ICON.cash}<span>${t('Order online')}</span></a><a class="btn btn-quiet" href="${e(L.delivery)}" target="_blank" rel="noopener" data-track="delivery">${ICON.dash}<span>${t('Delivery with DoorDash')}</span></a></p></div>
   </section>
+  ${visitGuide(ctx)}
   <p class="wrap next"><a class="link" href="/menu">${t('Explore the menu')}${ICON.arrow}</a></p>
 </main>
 ${footer(ctx)}`;
@@ -676,7 +681,7 @@ export const PAGES = {
     file: 'menu.html', path: '/menu', bodyClass: 'page-menu', crumb: 'Menu',
     title: 'Sweet Snow Menu | Bingsu Flavors, Prices & Croffles in Garden Grove',
     ogTitle: 'Sweet Snow Menu | Bingsu Flavors, Prices & Croffles in Garden Grove',
-    description: 'Explore Sweet Snow’s menu and prices for mango, strawberry and injeolmi bingsu, cup bingsu, stuffed waffles and croffles in Garden Grove.'
+    description: 'Explore Sweet Snow’s menu and prices for mango, strawberry and injeolmi bingsu, cup bingsu, mochi and croffles in Garden Grove.'
   },
   story: {
     file: 'our-story.html', path: '/our-story', bodyClass: 'page-story', crumb: 'Our story', noMenuSchema: true,
@@ -690,6 +695,7 @@ export const PAGES = {
     ogTitle: 'Visit Sweet Snow | Garden Grove Hours & Directions',
     description: 'Find Sweet Snow inside QT Golden Market Place at 9772 Garden Grove Blvd, Garden Grove. View our hours, entrance guide, pickup link and directions.'
   },
+  ...GUIDE_PAGES,
   // Small pages keep the short <head> they had before.
   privacy: { file: 'privacy.html', path: '/privacy', bodyClass: 'page-text', simple: true, title: 'Website privacy — Sweet Snow', description: 'How the Sweet Snow website uses Google Analytics and the Google Ads tag, and how to opt out.', canonical: true },
   thanks: { file: 'thanks.html', path: '/thanks', bodyClass: 'page-text', simple: true, title: 'Got it — Sweet Snow', robots: 'noindex' },
@@ -713,6 +719,8 @@ ${scripts}`;
   const og = SITE + '/assets/share-sweet-snow-20261113.jpg';
   const ogAlt = 'Sweet Snow. Authentic Korean Bingsu in Garden Grove, California.';
   const json = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  // Questions shown on the page (guides.mjs → faqs), repeated word for word for search engines.
+  const faqLd = ctx.faqs?.length ? json({ '@context': 'https://schema.org', '@type': 'FAQPage', '@id': url + '#faq', mainEntity: ctx.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) + '\n' : '';
   const crumb = page.crumb ? json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Sweet Snow', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: page.crumb, item: url }] }) : '';
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -751,7 +759,7 @@ ${preload.join('\n')}
 ${json(business(ctx.site))}
 ${key === 'visit' || page.noMenuSchema ? '' : json(menuSchema(ctx.site))}
 ${crumb}
-${scripts}`;
+${faqLd}${scripts}`;
 }
 
 export { slug };

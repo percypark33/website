@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "buildCommand": "node build/build.mjs",
-  "outputDirectory": "."
+  "buildCommand": "node build/build.mjs && node build/publish.mjs",
+  "outputDirectory": "dist"
 }
