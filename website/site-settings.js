@@ -49,16 +49,17 @@ window.SITE_SETTINGS = {
      Mark coming soon:      "Mango": { comingSoon: true },
      Hide from the website: "Mango": { hidden: true },           */
   menuEdits: {
+    "Biscoff Caramel Cup": { price: 11.99 },
     "Injeolmi Croffle": { price: 7.99 },
     "Biscoff Caramel Croffle": { price: 8.99 },
     "Dubai Strawberry Croffle": { hidden: true },
-    "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 16.99 },
-    "Lychee Heaven": { price: 17.99, bestseller: true, ing: "Milk base · Lychee · Lychee syrup · Lychee popping boba · Toasted coconut flakes · Coconut jelly · Mochi · Premium vanilla ice cream" },
+    "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 17.99 },
+    "Lychee Heaven": { price: 18.99, bestseller: true, ing: "Milk base · Lychee · Lychee syrup · Lychee popping boba · Toasted coconut flakes · Coconut jelly · Mochi · Premium vanilla ice cream" },
     "Mango": { bestseller: true },
     "Mango & Strawberry": { bestseller: true },
-    "Shine Muscat Aloe Bingsu": { price: 17.99, isNew: true, ing: "Milk base · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
+    "Shine Muscat Aloe Bingsu": { price: 18.99, isNew: true, ing: "Milk base · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     "Sweet Potato Cream Bingsu": { price: 15.99, comingSoon: true, ing: "Milk base · Corn flakes and condensed milk in the middle · Japanese baked sweet potato cream on top · Crushed almonds · Finished with powdered sugar" },
-    "Lychee & Shine Muscat": { price: 18.99, ing: "Milk base · Lychee · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
+    "Lychee & Shine Muscat": { price: 19.99, ing: "Milk base · Lychee · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
     "Mango & Lychee": { price: 17.99, ing: "Milk base · Fresh mango · Lychee · Fruit syrups · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
     "Strawberry & Shine Muscat": { price: 17.99, ing: "Milk base · Fresh strawberries · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     // Off the menu for now (owner, 2026-11-22). Delete these lines to bring them back.

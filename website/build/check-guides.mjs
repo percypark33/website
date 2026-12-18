@@ -503,12 +503,14 @@ function selfTest() {
     else if (cents(item.price) !== cents(price)) errors.push(`self-test: ${name} is ${item.price}, expected ${price}`);
   };
   expect('Mango', '$14.99');
-  expect('Shine Muscat Aloe Bingsu', '$17.99');
-  expect('Lychee & Shine Muscat', '$18.99');
+  expect('Biscoff Caramel Cup', '$11.99');
+  expect('Lychee Heaven', '$18.99');
+  expect('Shine Muscat Aloe Bingsu', '$18.99');
+  expect('Lychee & Shine Muscat', '$19.99');
   expect('Mango & Lychee', '$17.99');
   expect('Injeolmi Croffle', '$7.99');
   expect('Biscoff Caramel Croffle', '$8.99');
-  expect('Matcha Strawberry Biscoff', '$16.99');
+  expect('Matcha Strawberry Biscoff', '$17.99');
   expect('Single-Origin Hand Dripped Iced Coffee', '$5.99');
   expect('Sweet Potato Cream Bingsu', '$15.99', true);
   expect('Honeycomb x2', '$18.99', true);
