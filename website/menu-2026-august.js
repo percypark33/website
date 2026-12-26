@@ -748,7 +748,7 @@ window.MENU.squareMenu = {"checkedAt": "2026-10-26T23:18:30.008Z", "source": "ht
  M.bingsu.halfAndHalfOrder=M.bingsu.halfAndHalfOrder.filter(n=>n!=="Lychee & Strawberry");
  M.bingsu.rotationOrder=M.bingsu.flavors.map(f=>f.name);
  // Owner defines permanence; never infer Regular/Special from flavor, price or stock.
- M.bingsu.menuTypes={"Mango": "classic", "Strawberry": "classic", "Injeolmi": "classic", "Black Sesame": "classic", "Cookies and Cream": "classic", "Matcha Strawberry": "special", "Matcha Banana Cream": "special", "Hojicha Tiramisu": "special", "Lychee Heaven": "special", "Strawnana Pie": "special"};
+ M.bingsu.menuTypes={"Mango": "classic", "Strawberry": "classic", "Injeolmi": "classic", "Black Sesame": "classic", "Cookies and Cream": "special", "Matcha Strawberry": "special", "Matcha Banana Cream": "special", "Hojicha Tiramisu": "special", "Lychee Heaven": "special", "Strawnana Pie": "special"};
  M.bingsu.flavors=M.bingsu.flavors.map(f=>({...f,menuType:M.bingsu.menuTypes[f.name]||f.menuType||null}));
  M.bingsu.classicOrder=[];M.bingsu.specialOrder=[];M.bingsu.title='Premium Fruit Bingsu';
  const oldCups=M.cupBingsu.flavors;

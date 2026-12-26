@@ -457,7 +457,8 @@ export function checkSite(dir = ROOT) {
   const menu = parseMenu(menuHtml);
   const live = menu.items.filter(item => !item.soon);
   if (live.filter(item => item.category === 'classic').length < 5) errors.push('menu parse: classic bowls');
-  if (!menu.items.some(item => item.name === 'Sweet Potato Cream Bingsu' && item.soon)) errors.push('menu parse: Sweet Potato Cream Bingsu should be coming soon');
+  if (menu.items.some(item => item.name === 'Sweet Potato Cream Bingsu')) errors.push('menu parse: Sweet Potato Cream Bingsu should be hidden');
+  if (!live.some(item => item.name === 'Cookies and Cream' && item.category === 'special')) errors.push('menu parse: Cookies and Cream should be in Special');
   if (!menu.items.some(item => item.name === 'Honeycomb x2' && item.soon)) errors.push('menu parse: Honeycomb x2 should be coming soon');
   if (menu.items.some(item => /cheesecake|viet coffee|taiyaki|hojicha/i.test(item.name) && !item.soon)) errors.push('menu parse: a hidden item is marked available');
   for (const slug of SEVEN) {
@@ -517,10 +518,10 @@ function selfTest() {
   expect('Biscoff Caramel Croffle', '$8.99');
   expect('Matcha Strawberry Biscoff', '$17.99');
   expect('Single-Origin Hand Dripped Iced Coffee', '$5.99');
-  expect('Sweet Potato Cream Bingsu', '$15.99', true);
+  expect('Cookies and Cream', '$15.99');
   expect('Honeycomb x2', '$18.99', true);
   expect('House Cream', '$8.99', true);
-  if (menu.items.some(item => /Strawberry Cheesecake|Viet Coffee|Hojicha|taiyaki/i.test(item.name))) errors.push('self-test: hidden item leaked into the menu');
+  if (menu.items.some(item => /Strawberry Cheesecake|Viet Coffee|Hojicha|taiyaki|Sweet Potato Cream/i.test(item.name))) errors.push('self-test: hidden item leaked into the menu');
   const rows = tables('<table><tr><td>Mango Jelly Cup</td><td>$10.99</td></tr><tr><td>Mango</td><td>$14.99</td></tr></table>');
   const names = ['Mango', 'Mango Jelly Cup'];
   if (rows[0].some(row => phraseAt(row.text, 'Mango', names) && rowHasPrice(row.text, '$14.99') && /jelly/i.test(row.text))) {
