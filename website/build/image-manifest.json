@@ -3803,6 +3803,27 @@
      "bytes": 27284
     }
    ]
+  },
+  "/assets/glass-bowls/cinnamon-toast-crunch.webp|card": {
+   "w": 1254,
+   "h": 1254,
+   "variants": [
+    {
+     "w": 320,
+     "url": "/assets/site/img/cinnamon-toast-crunch-22674a21-320.webp",
+     "bytes": 24988
+    },
+    {
+     "w": 480,
+     "url": "/assets/site/img/cinnamon-toast-crunch-22674a21-480.webp",
+     "bytes": 50660
+    },
+    {
+     "w": 720,
+     "url": "/assets/site/img/cinnamon-toast-crunch-22674a21-720.webp",
+     "bytes": 101950
+    }
+   ]
   }
  },
  "logos": {

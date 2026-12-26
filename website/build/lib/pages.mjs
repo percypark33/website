@@ -486,7 +486,7 @@ export function menu(ctx) {
 ${S.blurb ? `<p class="group-lead">${t(S.blurb)}</p>` : ''}
     ${id === 'waffles' ? ['Classic', 'Special'].map(group => `<h3 class="group-sub">${t(group)}</h3>${soonGrid(S, items.filter(i => i.group === group), wide)}`).join('') : soonGrid(S, items, wide)}
   </section>` : '';
-  const groups = [['menu-classic', 'Classic', site.groups.classic], ['menu-special', 'Special', site.groups.special], ['menu-half-half', 'Fruit Half & Half', site.groups['half-half']]];
+  const groups = [['menu-classic', 'Basic', site.groups.classic], ['menu-special', 'Special', site.groups.special], ['menu-half-half', 'Fruit Half & Half', site.groups['half-half']]];
   const showTaiyaki = site.taiyaki.length > 0;
   const showFood = showTaiyaki || M.show;
   const cats = [...(site.strawberrySeason.length ? [['strawberry-season', 'Strawberry Season']] : []), ...groups.map(([id, label]) => [id, label]), ['single-cups', 'Cups'], ...(showFood ? [['food', 'Food']] : []), ['croffles', 'Croffles'], ...(site.mochi.length ? [['mochi', 'Mochi']] : []), ...(waffles.length ? [['waffles', 'Waffles']] : []), ...(drinks.length ? [['drinks', 'Drinks']] : []), ['toppings', 'Toppings']];
@@ -661,7 +661,7 @@ export function menuSchema(site) {
     '@context': 'https://schema.org', '@type': 'Menu', '@id': SITE + '/menu#menu', url: SITE + '/menu', name: 'Sweet Snow Menu', inLanguage: 'en',
     hasMenuSection: [
       ...(site.strawberrySeason.length ? [section('Strawberry Season', site.strawberrySeason.map(plain))] : []),
-      section('Classic Bingsu', live(site.groups.classic).map(bowl)), section('Special Bingsu', live(site.groups.special).map(bowl)),
+      section('Basic Bingsu', live(site.groups.classic).map(bowl)), section('Special Bingsu', live(site.groups.special).map(bowl)),
       section('Fruit Half & Half', live(site.groups['half-half']).map(bowl)), section('Cup Bingsu', live(site.cups).map(plain)),
       section('Croffles', live(site.croffles).map(plain)),
       ...(site.mochi.length ? [section('House Made Premium Mochi', live(site.mochi).map(plain))] : []),

@@ -82,7 +82,7 @@ export function loadSite(root) {
     const ing = name === 'Honeycomb x2' ? f.ing : 'Milk base · ' + f.ing;
     return {
       kind: 'bingsu', id: 'menu-item-' + slug(name), name, ing, price: price(f.price), category,
-      type: f.menuType === 'classic' ? 'Classic' : f.menuType === 'special' ? 'Special' : '',
+      type: f.menuType === 'classic' ? 'Basic' : f.menuType === 'special' ? 'Special' : '',
       tag: f.brandLabel || f.subtitle || '', comingSoon: !!f.comingSoon, checkAvailability: !!f.soldOut,
       isNew: !!f.isNew, preview: !!f.imagePreview, inventoryName: f.inventoryName || name, photo: abs(photos[name])
     };

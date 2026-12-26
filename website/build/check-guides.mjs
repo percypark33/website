@@ -315,20 +315,24 @@ function checkFaq(main, blocks, where, errors) {
 function checkPrices(main, menu, where, errors) {
   const wanted = menu.items.filter(item => ['classic', 'special', 'half', 'cup'].includes(item.category) && !item.soon);
   const names = wanted.map(item => item.name);
-  const rows = tables(main).flat();
+  // A flavor and a topping can share a name. Check prices in their own tables.
+  const allTables = tables(main);
+  const addOns = allTables.find(table => table[0]?.cells[0] === 'Add-on');
+  if (!addOns?.length) errors.push(`${where}: missing add-on price table`);
+  const rows = allTables.filter(table => table[0]?.cells[0] === 'Flavor').flat();
   for (const item of wanted) {
     const ok = rows.some(row => variants(item).some(name => phraseAt(row.text, name, names)) && rowHasPrice(row.text, item.price));
     if (!ok) errors.push(`${where}: table is missing ${item.name} at ${item.price}`);
   }
   const text = visible(main);
-  if (!/\bclassic\b/i.test(text) || !/\bspecial\b/i.test(text) || !/half/i.test(text) || !/\bcup\b/i.test(text)) {
-    errors.push(`${where}: price guide should cover Classic, Special, Half & Half, and Cup`);
+  if (!/\bbasic\b/i.test(text) || !/\bspecial\b/i.test(text) || !/half/i.test(text) || !/\bcup\b/i.test(text)) {
+    errors.push(`${where}: price guide should cover Basic, Special, Half & Half, and Cup`);
   }
   if (!/(?:2|two)\s*(?:-|to|and)\s*(?:4|four)/.test(norm(text)) || !/(?:1|one)\s*(?:-|to|or)\s*(?:2|two)/.test(norm(text))) {
     errors.push(`${where}: servings should say bowls 2–4 and cups 1–2`);
   }
   if (!hasRoute(main, '/menu#toppings')) errors.push(`${where}: missing link to /menu#toppings`);
-  for (const row of rows) {
+  for (const row of addOns || []) {
     const listed = row.cells[0]?.split(/,| and /).map(part => part.trim()) || [];
     for (const part of listed) {
       const topping = menu.toppings.find(item => norm(item.name) === norm(part));
@@ -359,7 +363,7 @@ function checkLead(route, lead, errors) {
   if (route === 'visit') rules.push([/sweet snow/i, 'what'], [/qt|food court/i, 'food court']);
   if (route === 'korean-shaved-ice') rules.push([/milk/i, 'milk snow'], [/bingsu|bingsoo|shaved ice/i, 'shaved ice']);
   if (route === 'late-night-dessert-garden-grove') rules.push([/bingsu|dessert/i, 'dessert'], [/bowl|cup/i, 'bowl or cup']);
-  if (route === 'bingsu-flavors-prices') rules.push([/classic|cup|bowl/i, 'sizes']);
+  if (route === 'bingsu-flavors-prices') rules.push([/basic|cup|bowl/i, 'sizes']);
   if (route === 'bingsu-orange-county') rules.push([/orange county/i, 'Orange County'], [/milk/i, 'milk snow']);
   if (route === 'dessert-garden-grove') rules.push([/bingsu/i, 'bingsu'], [/croffle/i, 'croffles'], [/mochi/i, 'mochi']);
   if (route === 'croffles-garden-grove') rules.push([/croffle/i, 'croffle']);
@@ -503,6 +507,7 @@ function selfTest() {
     else if (cents(item.price) !== cents(price)) errors.push(`self-test: ${name} is ${item.price}, expected ${price}`);
   };
   expect('Mango', '$14.99');
+  expect('Cinnamon Toast Crunch', '$13.99');
   expect('Biscoff Caramel Cup', '$11.99');
   expect('Lychee Heaven', '$18.99');
   expect('Shine Muscat Aloe Bingsu', '$18.99');

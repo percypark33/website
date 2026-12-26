@@ -828,3 +828,11 @@ window.MENU.miniTaiyaki.flavors.push({name: "Sweet Potato", filling: "Sweet pota
 
 // Owner, 2026-11-23: no more bananas. Extra Banana is off the extra-fruit list.
 window.MENU.extraFruit.items = window.MENU.extraFruit.items.filter(i => i.en !== "Banana");
+
+// Basic bowls keep the existing menu-classic link and internal group key.
+window.MENU.bingsu.flavors.push({
+  name: "Cinnamon Toast Crunch", inventoryName: "Cinnamon Toast Crunch Bowl",
+  menuType: "classic", price: 13.99, mochiPlacement: "side",
+  ing: "Injeolmi powder · Cinnamon Toast Crunch · Condensed milk · Mochi on the side"
+});
+window.MENU.bingsu.rotationOrder.push("Cinnamon Toast Crunch");

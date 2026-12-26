@@ -124,7 +124,7 @@ window.SITE_SETTINGS = {
 
   /* ---- HOME PAGE FEATURES -------------------------------------
      The croffles and cups shown on the home page.               */
-  bowlOrder: ["Mango", "Cookies and Cream", "Injeolmi", "Strawberry", "Black Sesame",
+  bowlOrder: ["Mango", "Cookies and Cream", "Injeolmi", "Strawberry", "Black Sesame", "Cinnamon Toast Crunch",
     "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Sweet Potato Cream Bingsu", "Honeycomb x2",
     "Mango & Strawberry", "Mango & Lychee", "Strawberry & Shine Muscat", "Lychee & Shine Muscat"],
   cupOrder: ["Cookies and Cream Cup", "Mango Jelly Cup", "Injeolmi Jollypong Cup", "Matcha Red Bean Cup", "Viet Toffee Cup", "Biscoff Caramel Cup"],
@@ -212,7 +212,8 @@ window.SITE_SETTINGS = {
     "Injeolmi Jollypong Cup": "/assets/bingsu-tv/injeolmi-jollypong.webp",
     "Viet Coffee Cup": "/assets/bingsu-tv/cups-viet-coffee-20261101.webp",
     "Biscoff Caramel Cup": "/assets/bingsu-tv/cups-biscoff-caramel-20261101.webp",
-    // Classic
+    // Basic
+    "Cinnamon Toast Crunch": "/assets/glass-bowls/cinnamon-toast-crunch.webp",
     "Black Sesame": "/assets/glass-bowls/black-sesame.webp",
     "Injeolmi": "/assets/glass-bowls/injeolmi.webp",
     "Mango": "/assets/glass-bowls/mango.webp",

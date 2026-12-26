@@ -43,7 +43,7 @@ export const GUIDE_PAGES = {
     file: 'bingsu-flavors-prices.html', path: '/bingsu-flavors-prices', bodyClass: 'page-guide', crumb: 'Bingsu Flavors & Prices', noMenuSchema: true,
     title: 'Bingsu Flavors & Prices | Sweet Snow Garden Grove',
     ogTitle: 'Bingsu Flavors & Prices | Sweet Snow Garden Grove',
-    description: 'Compare prices and serving sizes for Classic, Special and Fruit Half & Half bowls, cup bingsu and toppings at Sweet Snow in Garden Grove.'
+    description: 'Compare prices and serving sizes for Basic, Special and Fruit Half & Half bowls, cup bingsu and toppings at Sweet Snow in Garden Grove.'
   },
   orangeCounty: {
     file: 'bingsu-orange-county.html', path: '/bingsu-orange-county', bodyClass: 'page-guide', crumb: 'Bingsu in Orange County', noMenuSchema: true,
@@ -208,7 +208,7 @@ const itemRows = (ctx, items) => items.map(i => ({
 }));
 
 const sizeRows = (ctx, F) => [
-  { num: [2], cells: [ctx.t('Full bowl (Classic, Special, Fruit Half & Half)'), ctx.t(BOWL_SERVES + ' people'), e(F.range(F.bowls))] },
+  { num: [2], cells: [ctx.t('Full bowl (Basic, Special, Fruit Half & Half)'), ctx.t(BOWL_SERVES + ' people'), e(F.range(F.bowls))] },
   { num: [2], cells: [ctx.t('Cup bingsu'), ctx.t(CUP_SERVES + ' people'), e(F.range(F.cups))] }
 ];
 
@@ -260,7 +260,7 @@ export function lateNight(ctx) {
     rows: [
       ['Serves', BOWL_SERVES + ' people', CUP_SERVES + ' people'],
       ...(F.priced ? [['Price', F.range(F.bowls), F.range(F.cups)]] : []),
-      ['Flavors', `${F.bowls.length} bowls across Classic, Special and Fruit Half & Half`, `${F.cups.length} cup flavors`],
+      ['Flavors', `${F.bowls.length} bowls across Basic, Special and Fruit Half & Half`, `${F.cups.length} cup flavors`],
       ['Good for', 'Sharing after dinner with family or friends', 'A dessert of your own']
     ].map(r => ({ cells: r.map(c => ctx.t(c)) })),
     cls: 'compare-table stack'
@@ -293,7 +293,7 @@ export function flavorsPrices(ctx) {
     caption: 'Bingsu categories at a glance',
     head: ['Category', 'Serves', 'Price', 'Flavors'],
     rows: [
-      ['Classic', BOWL_SERVES, F.groups.classic], ['Special', BOWL_SERVES, F.groups.special],
+      ['Basic', BOWL_SERVES, F.groups.classic], ['Special', BOWL_SERVES, F.groups.special],
       ['Fruit Half & Half', BOWL_SERVES, F.groups.half], ['Cup Bingsu', CUP_SERVES, F.cups]
     ].filter(([, , list]) => list.length).map(([label, serves, list]) => ({ num: [2], cells: [t(label), t(serves), e(F.range(list)), names(list)] })),
     cls: 'summary-table stack'
@@ -317,9 +317,9 @@ export function flavorsPrices(ctx) {
   const catTable = (id, title, lead, list) => list.length ? section(ctx, id, title, `${para(ctx, lead)}
     ${table(ctx, { caption: title, head: ['Flavor', 'What’s in it', 'Price'], rows: itemRows(ctx, list), cls: 'menu-table stack' })}`) : '';
   return page(ctx, '/bingsu-flavors-prices', `${intro(ctx, { kicker: 'Menu guide · Garden Grove', title: 'Bingsu Flavors & Prices', priceLink: '#at-a-glance', answer, item: F.groups.half[0] })}
-  ${section(ctx, 'at-a-glance', 'Classic, Special, Half & Half or Cup', `${para(ctx, 'For two fruit flavors in one bowl, try Fruit Half & Half. For a smaller serving of the same milk snow, choose a cup.')}
+  ${section(ctx, 'at-a-glance', 'Basic, Special, Half & Half or Cup', `${para(ctx, 'For two fruit flavors in one bowl, try Fruit Half & Half. For a smaller serving of the same milk snow, choose a cup.')}
     ${summary}`)}
-  ${catTable('classic', 'Classic bowls', `Serves ${BOWL_SERVES} per bowl.`, F.groups.classic)}
+  ${catTable('classic', 'Basic bowls', `Serves ${BOWL_SERVES} per bowl.`, F.groups.classic)}
   ${catTable('special', 'Special bowls', `Serves ${BOWL_SERVES} per bowl.`, F.groups.special)}
   ${catTable('half-half', 'Fruit Half & Half bowls', `Two fruit flavors in one bowl. Serves ${BOWL_SERVES}.`, F.groups.half)}
   ${catTable('cups', 'Cup bingsu', site.cupMeta.blurb, F.cups)}
@@ -329,7 +329,7 @@ export function flavorsPrices(ctx) {
   <p class="wrap guide-note guide-avail">${t('For today’s pickup selection, check Order online.')}</p>
   ${faqs(ctx, [
     ['How many people does a bowl serve?', `Each full bowl serves ${BOWL_SERVES} people. Cup bingsu serves ${CUP_SERVES}.`],
-    ['What is the difference between Classic and Special bingsu?', 'Classic bowls include Mango and Injeolmi. For a Special bowl, try Lychee Heaven with lychee and premium vanilla ice cream.'],
+    ['What is the difference between Basic and Special bingsu?', 'Basic bowls include Mango and Injeolmi. For a Special bowl, try Lychee Heaven with lychee and premium vanilla ice cream.'],
     ['What is Fruit Half & Half bingsu?', 'Two fruit flavors in one full bowl, half and half, over our milk snow.'],
     ['Can I add toppings?', `Yes. A fruit layer or House Cream Top can be added to full-size bowls. Other toppings are served on the side.`]
   ])}`);

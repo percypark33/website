@@ -632,3 +632,6 @@ main>section{position:relative}
 @media (min-width:860px){
   .guide-points{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Keep the side serving visible even on narrow phones. */
+#menu-item-cinnamon-toast-crunch .card-ing{display:block;-webkit-line-clamp:unset;line-clamp:unset}
