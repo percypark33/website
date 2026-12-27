@@ -50,10 +50,11 @@ window.SITE_SETTINGS = {
      Mark coming soon:      "Mango": { comingSoon: true },
      Hide from the website: "Mango": { hidden: true },           */
   menuEdits: {
+    "Cookies and Cream Croffle": { price: 7.99 },
     "Biscoff Caramel Cup": { price: 11.99 },
     "Plain Croffle": { hidden: true },
     "Injeolmi Croffle": { price: 7.99 },
-    "Biscoff Caramel Croffle": { price: 8.99 },
+    "Biscoff Caramel Croffle": { price: 7.99 },
     "Dubai Strawberry Croffle": { hidden: true },
     "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 17.99 },
     "Lychee Heaven": { price: 18.99, bestseller: true, ing: "Milk base · Lychee · Lychee syrup · Lychee popping boba · Toasted coconut flakes · Coconut jelly · Mochi · Premium vanilla ice cream" },

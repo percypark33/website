@@ -522,7 +522,7 @@ function selfTest() {
   expect('Lychee & Shine Muscat', '$19.99');
   expect('Mango & Lychee', '$17.99');
   expect('Injeolmi Croffle', '$7.99');
-  expect('Biscoff Caramel Croffle', '$8.99');
+  expect('Biscoff Caramel Croffle', '$7.99');
   expect('Matcha Strawberry Biscoff', '$17.99');
   expect('Single-Origin Hand Dripped Iced Coffee', '$5.99');
   expect('Cookies and Cream', '$15.99');
