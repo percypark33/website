@@ -172,6 +172,7 @@ export function loadSite(root) {
   return {
     MENU, SETTINGS, ART, warnings, strawberrySeason,
     mochi: visible(mochi),
+    bowlExtra: { id: 'menu-item-plain-croffle', name: 'Plain Croffle', photo: abs(photos['Plain Croffle']), price: price(SETTINGS.plainCroffleAddOn) },
     groups: {
       classic: orderedBowls.filter(i => i.category === 'classic'),
       special: orderedBowls.filter(i => i.category === 'special'),

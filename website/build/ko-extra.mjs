@@ -3,6 +3,11 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  'Add a Plain Croffle': '플레인 크로플 추가',
+  'Add a Plain Croffle to any bowl': '모든 빙수 볼에 플레인 크로플 추가',
+  'Add to any bingsu bowl': '모든 빙수 볼에 추가 가능',
+  'Choose a bowl': '빙수 볼 고르기',
+  'Choose a topped croffle or add a Plain Croffle to any bingsu bowl.': '토핑 크로플을 고르거나 원하는 빙수 볼에 플레인 크로플을 추가해 보세요.',
   "Corn flakes and condensed milk in the middle": "중간층에 콘플레이크와 연유",
   "Japanese baked sweet potato cream on top": "맨 위에 일본식 군고구마 크림",
   "Finished with powdered sugar": "슈거파우더로 마무리",

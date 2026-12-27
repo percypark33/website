@@ -37,6 +37,7 @@ window.SITE_SETTINGS = {
      false = the website shows no prices.
      true  = show the price next to each item.                   */
   showPrices: true,
+  plainCroffleAddOn: 3.99,
   showStrawberrySeason: false,
 
   /* ---- QUICK MENU EDITS (website only) ------------------------
@@ -50,6 +51,7 @@ window.SITE_SETTINGS = {
      Hide from the website: "Mango": { hidden: true },           */
   menuEdits: {
     "Biscoff Caramel Cup": { price: 11.99 },
+    "Plain Croffle": { hidden: true },
     "Injeolmi Croffle": { price: 7.99 },
     "Biscoff Caramel Croffle": { price: 8.99 },
     "Dubai Strawberry Croffle": { hidden: true },

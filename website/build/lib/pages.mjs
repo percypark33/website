@@ -472,6 +472,8 @@ function sheet(ctx) {
 
 export function menu(ctx) {
   const { t, ta, img, site } = ctx;
+  const extra = site.bowlExtra;
+  const extraPrice = site.showPrices ? '+' + money(extra.price) : '';
   const M = site.SETTINGS.mochiIceCream || {};
   const D = site.SETTINGS.drinksSoon || {};
   const drinks = D.show ? (D.items || []) : [];
@@ -507,7 +509,7 @@ ${site.strawberrySeason.length ? `<section class="group wrap season-menu" id="st
   </section>` : ''}
   ${groups.map(([id, label, items]) => `<section class="group wrap" id="${id}" aria-labelledby="h-${id}">
     <h2 id="h-${id}">${t(label)}</h2>
-    <p class="group-lead">${t('Serves 2–4 per bowl.')}</p>
+    <p class="group-lead">${t('Serves 2–4 per bowl.')} <a class="bowl-extra-link" href="#${extra.id}">${t('Add a Plain Croffle')} ${e(extraPrice)}</a></p>
     <div class="grid">${items.map((i, n) => card(ctx, i, !site.strawberrySeason.length && id === 'menu-classic' && n < 2)).join('')}</div>
   </section>`).join('\n  ')}
   <section class="group wrap" id="single-cups" aria-labelledby="h-cups">
@@ -528,7 +530,18 @@ ${showFood ? `  <section class="group wrap" id="food" aria-labelledby="h-food">
   <section class="group wrap" id="croffles" aria-labelledby="h-croffles">
     <h2 id="h-croffles">${t('Premium Croffles')}</h2>
     <p class="group-lead">${t('Croissant meets waffle.')}</p>
-    <div class="grid grid-wide grid-count-${site.croffles.length}">${site.croffles.map(i => card(ctx, i)).join('')}</div>
+    <div class="grid grid-wide grid-count-${site.croffles.length + 1}">
+      <aside class="bowl-extra card-croffle" id="${extra.id}" data-bowl-extra="${e(extra.name)}">
+        <span class="card-photo">${img(extra.photo, 'card', { alt: ta(extra.name), sizes: CARD_SIZES })}</span>
+        <div class="card-body">
+          <h3 class="card-name">${t('Add a Plain Croffle to any bowl')}</h3>
+          ${extraPrice ? `<p class="card-price">${e(extraPrice)}</p>` : ''}
+          <p class="card-ing">${t('Golden croffle dusted with powdered sugar')}</p>
+          <a class="bowl-extra-link" href="#menu-classic">${t('Choose a bowl')}</a>
+        </div>
+      </aside>
+      ${site.croffles.map(i => card(ctx, i)).join('')}
+    </div>
   </section>
   ${site.mochi.length ? `<section class="group wrap" id="mochi" aria-labelledby="h-mochi">
     <h2 id="h-mochi">${t('House Made Premium Mochi')}</h2>

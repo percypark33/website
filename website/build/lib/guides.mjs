@@ -299,7 +299,7 @@ export function flavorsPrices(ctx) {
     cls: 'summary-table stack'
   });
   // The public menu expands the raw tiers into individual topping flavors.
-  const addOns = [];
+  const addOns = [{ items: [site.bowlExtra.name], serving: 'Full-size bowls', price: '+' + money(site.bowlExtra.price) }];
   for (const item of [...site.extraFruit, ...site.toppings]) {
     if (item.comingSoon) continue;
     const serving = site.extraFruit.includes(item) || item.en === 'House Cream Top' ? 'Full-size bowls' : 'Served on the side';
@@ -421,7 +421,10 @@ export function croffles(ctx) {
   const F = facts(site);
   const answer = `A croffle is croissant dough pressed in a waffle iron until golden and flaky. We serve ours ${F.lateText || F.hoursText} at Sweet Snow inside QT Golden Market Place in Garden Grove.`;
   const croffleTable = table(ctx, {
-    caption: 'Croffle flavors and prices', head: ['Croffle', 'Toppings', 'Price'], rows: itemRows(ctx, F.croffles), cls: 'menu-table stack'
+    caption: 'Croffle flavors and prices', head: ['Croffle', 'Toppings', 'Price'], rows: [
+      ...itemRows(ctx, F.croffles),
+      { num: [2], cells: [inline(ctx, '/menu#' + site.bowlExtra.id, 'Plain Croffle'), t('Add to any bingsu bowl'), F.priced ? '+' + e(money(site.bowlExtra.price)) : ''] }
+    ], cls: 'menu-table stack'
   });
   const cups = pickNames(F.cups, ['Cookies and Cream Cup', 'Injeolmi Jollypong Cup', 'Biscoff Caramel Cup']);
   const pairs = [
@@ -429,7 +432,7 @@ export function croffles(ctx) {
     ...(F.coffee ? [{ num: [2], cells: [inline(ctx, '/menu#drinks', F.coffee.name), t(F.coffee.text), F.priced && F.coffee.price ? e(F.coffee.price) : ''] }] : [])
   ];
   return page(ctx, '/croffles-garden-grove', `${intro(ctx, { kicker: 'Croffles · Garden Grove', title: 'Croffles in Garden Grove', priceLink: '#flavors', answer, item: F.croffles.find(i => i.name === 'Biscoff Caramel Croffle') })}
-  ${section(ctx, 'what', 'Choose your croffle', `${para(ctx, 'Try a Plain Croffle on its own, or choose a topping from the flavors below.')}
+  ${section(ctx, 'what', 'Choose your croffle', `${para(ctx, 'Choose a topped croffle or add a Plain Croffle to any bingsu bowl.')}
     ${tiles(ctx, F.croffles, { cls: 'guide-tiles-wide' })}`)}
   ${section(ctx, 'flavors', 'Croffle flavors and prices', `${croffleTable}
     <p class="guide-note">${inline(ctx, '/menu#croffles', 'See croffles on the menu')}</p>`)}

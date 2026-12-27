@@ -222,6 +222,9 @@ export function parseMenu(html) {
     name: visible(m[1]),
     price: /free/i.test(visible(m[2])) ? '$0' : ((visible(m[2]).match(/\$\d+(?:\.\d{1,2})?/) || [])[0] || '')
   })).filter(item => item.name && item.price);
+  const extra = main.match(/<aside\b[^>]*data-bowl-extra="Plain Croffle"[^>]*>([\s\S]*?)<\/aside>/i);
+  const extraPrice = extra?.[1].match(/\+(\$\d+\.\d\d)/)?.[1];
+  if (extraPrice) toppings.push({ name: 'Plain Croffle', price: extraPrice });
   return { items, toppings };
 }
 
@@ -332,6 +335,7 @@ function checkPrices(main, menu, where, errors) {
     errors.push(`${where}: servings should say bowls 2–4 and cups 1–2`);
   }
   if (!hasRoute(main, '/menu#toppings')) errors.push(`${where}: missing link to /menu#toppings`);
+  if (!addOns?.some(row => row.cells[0] === 'Plain Croffle' && row.cells[1] === 'Full-size bowls')) errors.push(where + ' missing Plain Croffle for full-size bowls');
   for (const row of addOns || []) {
     const listed = row.cells[0]?.split(/,| and /).map(part => part.trim()) || [];
     for (const part of listed) {
@@ -344,6 +348,8 @@ function checkPrices(main, menu, where, errors) {
 function checkCroffles(main, menu, where, errors) {
   const croffles = menu.items.filter(item => item.category === 'croffle' && !item.soon);
   const rows = tables(main).flat();
+  const extra = menu.toppings.find(item => item.name === 'Plain Croffle');
+  if (!extra || !rows.some(row => row.cells[0] === extra.name && /any bingsu bowl/i.test(row.text) && rowHasPrice(row.text, extra.price))) errors.push(where + ' missing Plain Croffle bowl add-on or price');
   for (const item of croffles) {
     const ok = rows.some(row => phraseAt(row.text, item.name, croffles.map(entry => entry.name)) && rowHasPrice(row.text, item.price));
     if (!ok) errors.push(`${where}: table is missing ${item.name} at ${item.price}`);
@@ -456,6 +462,7 @@ export function checkSite(dir = ROOT) {
   if (!menuHtml) return ['menu.html is missing, so prices cannot be checked'];
   const menu = parseMenu(menuHtml);
   const live = menu.items.filter(item => !item.soon);
+  if (menu.items.some(item => item.name === 'Plain Croffle')) errors.push('Plain Croffle is a bowl add-on only');
   if (live.filter(item => item.category === 'classic').length < 5) errors.push('menu parse: classic bowls');
   if (menu.items.some(item => item.name === 'Sweet Potato Cream Bingsu')) errors.push('menu parse: Sweet Potato Cream Bingsu should be hidden');
   if (!live.some(item => item.name === 'Cookies and Cream' && item.category === 'special')) errors.push('menu parse: Cookies and Cream should be in Special');

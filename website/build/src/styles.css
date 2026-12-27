@@ -306,6 +306,9 @@ main>section{position:relative}
 .card-photo{position:relative;display:block;aspect-ratio:1;margin-top:14%;border-radius:var(--radius);background:var(--plate);transition:background-color .3s,box-shadow .3s,transform .3s var(--spring)}
 .card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 9px var(--photo-shadow));transition:transform .45s var(--spring)}
 .card-cup .card-photo{aspect-ratio:2/3;margin-top:14%}
+.bowl-extra{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:.7rem;align-content:start;scroll-margin-top:10rem}
+.bowl-extra-link{display:inline-block;color:var(--tag-ink);font-size:.875rem;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.bowl-extra-link:hover{color:var(--ink)}
 .card-croffle .card-photo{aspect-ratio:1/.62;margin-top:8%}
 .card-croffle .card-photo img{inset:8% 6%;width:88%;height:84%;object-position:center}
 .card-hot .card-photo{margin-top:6%}
