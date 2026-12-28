@@ -49,6 +49,7 @@ window.SITE_SETTINGS = {
      Change the name:       "Mango": { name: "Mango Bingsu" },
      Mark coming soon:      "Mango": { comingSoon: true },
      Hide from the website: "Mango": { hidden: true },           */
+  premiumHalf: 1.50,
   menuEdits: {
     "Dark Chocolate Strawberry Mochi": { price: 5.99 },
     "Cookies and Cream": { price: 14.99 },
@@ -65,12 +66,9 @@ window.SITE_SETTINGS = {
     "Matcha Strawberry": { name: "Matcha Strawberry Biscoff", price: 16.99 },
     "Lychee Heaven": { price: 17.99, bestseller: true, ing: "Milk base · Lychee · Lychee syrup · Lychee popping boba · Toasted coconut flakes · Coconut jelly · Mochi · Premium vanilla ice cream" },
     "Mango": { bestseller: true },
-    "Mango & Strawberry": { bestseller: true },
+    "Half & Half": { price: 15.99 },
     "Shine Muscat Aloe Bingsu": { price: 17.99, isNew: true, ing: "Milk base · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     "Sweet Potato Cream Bingsu": { hidden: true, price: 15.99, comingSoon: true, ing: "Milk base · Corn flakes and condensed milk in the middle · Japanese baked sweet potato cream on top · Crushed almonds · Finished with powdered sugar" },
-    "Lychee & Shine Muscat": { price: 19.99, ing: "Milk base · Lychee · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
-    "Mango & Lychee": { price: 17.99, ing: "Milk base · Fresh mango · Lychee · Fruit syrups · Coconut jelly and lychee popping boba on the lychee side · Premium vanilla ice cream" },
-    "Strawberry & Shine Muscat": { price: 17.99, ing: "Milk base · Fresh strawberries · Korean Shine Muscats · Green grape yogurt syrup · Aloe vera · Premium vanilla ice cream" },
     // Off the menu for now (owner, 2026-11-22). Delete these lines to bring them back.
     "Viet Coffee Cup": { name: "Viet Toffee Cup", hidden: true },
     "Strawberry Mango Popping Candy Cup": { hidden: true },
@@ -133,9 +131,9 @@ window.SITE_SETTINGS = {
 
   /* ---- HOME PAGE FEATURES -------------------------------------
      The croffles and cups shown on the home page.               */
-  bowlOrder: ["Mango", "Injeolmi", "Strawberry", "Black Sesame", "Cinnamon Toast Crunch",
-    "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Cookies and Cream", "Sweet Potato Cream Bingsu", "Honeycomb x2",
-    "Mango & Strawberry", "Mango & Lychee", "Strawberry & Shine Muscat", "Lychee & Shine Muscat"],
+  bowlOrder: ["Mango", "Strawberry", "Injeolmi", "Cookies and Cream", "Black Sesame", "Cinnamon Toast Crunch",
+    "Lychee Heaven", "Matcha Strawberry Biscoff", "Shine Muscat Aloe Bingsu", "Sweet Potato Cream Bingsu", "Honeycomb x2",
+    "Half & Half"],
   cupOrder: ["Cookies and Cream Cup", "Mango Jelly Cup", "Injeolmi Jollypong Cup", "Matcha Red Bean Cup", "Viet Toffee Cup", "Biscoff Caramel Cup"],
   homeCroffles: ["Injeolmi Croffle", "Biscoff Caramel Croffle"],
   homeCups: ["Mango Jelly Cup", "Injeolmi Jollypong Cup", "Cookies and Cream Cup"],

@@ -225,7 +225,8 @@ export function parseMenu(html) {
   const extra = main.match(/<aside\b[^>]*data-bowl-extra="Plain Croffle"[^>]*>([\s\S]*?)<\/aside>/i);
   const extraPrice = extra?.[1].match(/\+(\$\d+\.\d\d)/)?.[1];
   if (extraPrice) toppings.push({ name: 'Plain Croffle', price: extraPrice });
-  return { items, toppings };
+  const fruits = [...main.matchAll(/data-fruit="([^"]+)" data-extra="(\d+)"/g)].map(m => [m[1], Number(m[2])]);
+  return { items, toppings, fruits };
 }
 
 function catalogFacts(menu) {
@@ -233,6 +234,15 @@ function catalogFacts(menu) {
   const names = [...live.map(item => item.name), ...menu.toppings.map(item => item.name)];
   const forbidden = [...menu.items.filter(item => item.soon).map(item => item.name), ...ABSENT];
   const prices = new Set([...live.map(item => cents(item.price)), ...menu.toppings.map(item => cents(item.price))].filter(v => v !== null));
+  const half = live.find(i => i.category === 'half');
+  if (half && menu.fruits?.length === 4) {
+    for (const [, premium] of menu.fruits) {
+      if (!premium) continue;
+      prices.add(premium);
+      prices.add(cents(half.price) + premium);
+      prices.add(cents(half.price) + 2 * premium);
+    }
+  }
   return { live, names, forbidden, prices };
 }
 
@@ -467,7 +477,7 @@ export function checkSite(dir = ROOT) {
   if (menu.items.some(item => item.name === 'Plain Croffle')) errors.push('Plain Croffle is a bowl add-on only');
   if (live.filter(item => item.category === 'classic').length < 5) errors.push('menu parse: classic bowls');
   if (menu.items.some(item => item.name === 'Sweet Potato Cream Bingsu')) errors.push('menu parse: Sweet Potato Cream Bingsu should be hidden');
-  if (!live.some(item => item.name === 'Cookies and Cream' && item.category === 'special')) errors.push('menu parse: Cookies and Cream should be in Special');
+  if (!live.some(item => item.name === 'Cookies and Cream' && item.category === 'classic')) errors.push('menu parse: Cookies and Cream should be in Basic');
   if (!menu.items.some(item => item.name === 'Honeycomb x2' && item.soon)) errors.push('menu parse: Honeycomb x2 should be coming soon');
   if (menu.items.some(item => /cheesecake|viet coffee|taiyaki|hojicha/i.test(item.name) && !item.soon)) errors.push('menu parse: a hidden item is marked available');
   for (const slug of SEVEN) {
@@ -521,8 +531,9 @@ function selfTest() {
   expect('Biscoff Caramel Cup', '$10.99');
   expect('Lychee Heaven', '$17.99');
   expect('Shine Muscat Aloe Bingsu', '$17.99');
-  expect('Lychee & Shine Muscat', '$19.99');
-  expect('Mango & Lychee', '$17.99');
+  expect('Half & Half', '$15.99');
+  if (JSON.stringify(menu.fruits) !== JSON.stringify([['Mango',0],['Strawberry',0],['Lychee',150],['Shine Muscat',150]])) errors.push('Review Half & Half prices');
+  if (menu.items.filter(i => i.category === 'half').length !== 1) errors.push('Expected a single configurable bowl');
   expect('Injeolmi Croffle', '$7.99');
   expect('Biscoff Caramel Croffle', '$7.99');
   expect('Matcha Strawberry Biscoff', '$16.99');

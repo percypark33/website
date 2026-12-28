@@ -89,7 +89,7 @@ export function facts(site) {
   const live = list => (list || []).filter(i => !i.comingSoon);
   const priced = site.showPrices;
   const range = items => {
-    const p = items.map(i => i.price).filter(v => v !== null && v !== undefined);
+    const p = items.flatMap(i => i.premiumHalf ? [i.price, i.price + 2 * i.premiumHalf] : [i.price]).filter(v => v !== null && v !== undefined);
     if (!priced || !p.length) return '';
     const lo = Math.min(...p), hi = Math.max(...p);
     return lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
@@ -315,7 +315,9 @@ export function flavorsPrices(ctx) {
     cls: 'stack'
   });
   const catTable = (id, title, lead, list) => list.length ? section(ctx, id, title, `${para(ctx, lead)}
-    ${table(ctx, { caption: title, head: ['Flavor', 'What’s in it', 'Price'], rows: itemRows(ctx, list), cls: 'menu-table stack' })}`) : '';
+    ${table(ctx, { caption: title, head: ['Flavor', 'What’s in it', 'Price'], rows: [...itemRows(ctx, list), ...list.filter(i => i.premiumHalf).map(i => ({
+      num: [2], cells: [t('Premium fruit'), t('Lychee or Shine Muscat, per half'), F.priced ? '+' + e(money(i.premiumHalf)) : '']
+    }))], cls: 'menu-table stack' })}`) : '';
   return page(ctx, '/bingsu-flavors-prices', `${intro(ctx, { kicker: 'Menu guide · Garden Grove', title: 'Bingsu Flavors & Prices', priceLink: '#at-a-glance', answer, item: F.groups.half[0] })}
   ${section(ctx, 'at-a-glance', 'Basic, Special, Half & Half or Cup', `${para(ctx, 'For two fruit flavors in one bowl, try Fruit Half & Half. For a smaller serving of the same milk snow, choose a cup.')}
     ${summary}`)}
@@ -361,7 +363,7 @@ export function orangeCounty(ctx) {
     ].map(([k, v]) => ({ cells: [t(k), v] })),
     cls: 'plan-table'
   }).replace(/\s*<thead>[\s\S]*?<\/thead>/, '');
-  const start = pickNames(F.bowls, ['Mango', 'Injeolmi', 'Lychee Heaven', 'Mango & Strawberry']);
+  const start = pickNames(F.bowls, ['Mango', 'Injeolmi', 'Lychee Heaven', 'Half & Half']);
   return page(ctx, '/bingsu-orange-county', `${intro(ctx, { kicker: 'Orange County · Garden Grove', title: 'Bingsu in Orange County', answer, item: F.groups.special[0] })}
   ${section(ctx, 'difference', 'What goes into our milk snow', `<ul class="guide-points">${points.map(([h, p]) => `<li><h3>${t(h)}</h3><p>${t(p)}</p></li>`).join('')}</ul>`)}
   ${section(ctx, 'plan', 'Finding us in Garden Grove', `${plan}

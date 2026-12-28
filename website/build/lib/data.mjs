@@ -77,16 +77,27 @@ export function loadSite(root) {
   const bowls = (B.rotationOrder || []).map(name => {
     const f = B.flavors.find(x => x.name === name);
     if (!f) return null;
-    const category = halfNames.includes(name) ? 'half-half' : f.menuType === 'classic' ? 'classic' : 'special';
+    const category = name === 'Cookies and Cream' ? 'classic' : halfNames.includes(name) ? 'half-half' : f.menuType === 'classic' ? 'classic' : 'special';
     // The previous site showed "Milk base" first, except on Honeycomb x2.
     const ing = name === 'Honeycomb x2' ? f.ing : 'Milk base · ' + f.ing;
     return {
       kind: 'bingsu', id: 'menu-item-' + slug(name), name, ing, price: price(f.price), category,
-      type: f.menuType === 'classic' ? 'Basic' : f.menuType === 'special' ? 'Special' : '',
+      type: category === 'classic' ? 'Basic' : f.menuType === 'special' ? 'Special' : '',
       tag: f.brandLabel || f.subtitle || '', comingSoon: !!f.comingSoon, checkAvailability: !!f.soldOut,
       isNew: !!f.isNew, preview: !!f.imagePreview, inventoryName: f.inventoryName || name, photo: abs(photos[name])
     };
   }).filter(Boolean);
+
+  // Retain the old photos and link targets for saved menus.
+  const legacyHalves = bowls.filter(i => i.category === 'half-half');
+  for (const half of legacyHalves) half.hidden = true;
+  bowls.push({
+    kind: 'bingsu', id: 'menu-item-half-half', name: 'Half & Half', category: 'half-half',
+    inventoryName: 'Half & Half Bowl', exactInventory: true, photo: abs(photos['Mango & Strawberry']),
+    ing: 'Milk snow · Pick two different fruits · Mango, Strawberry, Lychee or Shine Muscat',
+    premiumHalf: SETTINGS.premiumHalf, aliases: legacyHalves.map(i => i.id),
+    note: 'Mango and Strawberry come with condensed milk and mochi. Premium combinations include one vanilla scoop.'
+  });
 
   /* ---- cups ---- */
   const cups = (MENU.cupBingsu?.flavors || []).map(f => ({

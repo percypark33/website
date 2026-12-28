@@ -638,3 +638,32 @@ main>section{position:relative}
 
 /* Keep the side serving visible even on narrow phones. */
 #menu-item-cinnamon-toast-crunch .card-ing{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+
+/* Half & Half */
+.split-wrap{position:relative;display:grid;grid-template-columns:minmax(210px,1fr) 1.85fr;align-items:center;gap:clamp(1.5rem,6vw,6rem);max-width:940px;margin:1.6rem auto 0}
+.split-anchor{position:absolute;top:0;scroll-margin-top:11rem}
+.split-wrap .card-ing{display:none}
+.split-wrap .card-note{display:block;overflow:visible}
+.split-picker{padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);background:var(--surface);border-radius:var(--radius)}
+.split-line{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.split-line h3{font:400 clamp(1.2rem,2.5vw,1.7rem)/1.2 var(--font-display)}
+.split-line button{color:var(--accent-text);font-size:.88rem;min-height:44px;text-decoration:underline}
+.split-line button:disabled{color:var(--ink-2);opacity:.72}
+.fruit-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}
+.fruit-grid button{display:grid;gap:3px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-weight:600;padding:.85rem 1rem;min-width:0}
+.fruit-grid small{font-size:.85rem;font-weight:500}
+.fruit-grid button[aria-pressed=true]{background:var(--accent-text);color:white}
+.fruit-grid button:disabled{opacity:.58;cursor:default}
+.split-total{padding-top:.9rem;border-top:1px solid var(--line);font-weight:600}
+.split-total strong{color:var(--accent-text);font-size:1.4rem}
+.split-note{font-size:.86rem;line-height:1.45;margin-top:.5rem;color:var(--ink-2);min-height:2.9em}
+@media(max-width:720px){
+ .split-wrap{grid-template-columns:1fr;gap:1rem}
+ .split-wrap .card{grid-template-columns:32% 1fr;grid-template-rows:auto;align-items:center}
+ .split-picker{padding:14px}
+ .fruit-grid button{padding:.72rem .55rem;font-size:.92rem}
+ .split-total{font-size:.9rem}
+}
+.split-example>small{display:block;margin-top:6px;color:var(--ink-2);font-size:.78rem;font-style:italic}
+/* Only the bowl presentations. Keep the original product photos intact. */
+.card-bingsu .card-photo img,.sheet-photo[data-kind="bingsu"] img{scale:1.08 1;transform-origin:center bottom}

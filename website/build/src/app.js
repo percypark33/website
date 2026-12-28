@@ -55,6 +55,7 @@
       if (html && block.dataset.shown !== lang) { block.innerHTML = html; block.dataset.shown = lang; }
     });
     translateTree(doc.body);
+    doc.dispatchEvent(new Event("menuLanguage"));
     // The big title is set one word per line, so it is swapped as a whole phrase.
     $$('[data-words]').forEach(title => {
       const phrase = (lang === 'ko' && KO.text[title.dataset.words]) || title.dataset.words;
@@ -324,6 +325,64 @@
     updateCategory();
   }
 
+  /* This builds an in-store choice. A selection here never places an order. */
+  function initFruitPicker(picker) {
+    const choices = $$('[data-fruit]', picker);
+    const picked = new Set();
+    const reset = $('[data-clear]', picker);
+    const card = $('#menu-item-half-half');
+    const included = card.dataset.ing;
+    const base = Number(picker.dataset.base);
+    const format = cents => '$' + (cents / 100).toFixed(2);
+    const oldLinks = {
+      '#menu-item-mango-strawberry': [0, 1], '#menu-item-mango-lychee': [0, 2],
+      '#menu-item-strawberry-shine-muscat': [1, 3], '#menu-item-lychee-shine-muscat': [2, 3]
+    };
+    function draw() {
+      const selected = choices.filter(b => picked.has(b));
+      const premium = selected.some(b => Number(b.dataset.extra));
+      const complete = picked.size === 2;
+      for (const b of choices) {
+        b.setAttribute('aria-pressed', String(picked.has(b)));
+        b.disabled = complete && !picked.has(b);
+      }
+      reset.disabled = !picked.size;
+      const total = base + selected.reduce((sum, b) => sum + Number(b.dataset.extra), 0);
+      const names = selected.map(b => b.dataset.fruit);
+      const ingredients = ['Milk snow', ...names, 'Fruit syrups'];
+      if (names.includes('Lychee')) ingredients.push('Coconut jelly', 'Lychee popping boba');
+      if (names.includes('Shine Muscat')) ingredients.push('Green grape yogurt syrup', 'Aloe vera');
+      ingredients.push(...(premium ? ['Premium vanilla ice cream'] : ['Condensed milk', 'Mochi']));
+      card.dataset.ing = complete ? ingredients.join('|') : included;
+      const message = complete ? names.map(tr).join(' + ') : tr(picked.size ? 'Pick one more fruit' : 'Starting price');
+      $('[data-summary]', picker).textContent = message;
+      $('[data-fruit-note]', picker).textContent = complete ? ingredients.slice(names.length + 1).map(tr).join(' · ') : tr('Select two fruits to see your total. Order at the counter.');
+      if (picker.dataset.show === 'yes') {
+        $('[data-total]', picker).textContent = format(total);
+        card.dataset.price = format(complete ? total : base);
+        $('.card-price', card).textContent = card.dataset.price;
+      }
+    }
+    for (const b of choices) b.addEventListener('click', () => {
+      if (picked.has(b)) picked.delete(b);
+      else if (picked.size < 2) picked.add(b);
+      draw();
+    });
+    reset.addEventListener('click', () => { picked.clear(); draw(); choices[0].focus(); });
+    function restoreLink() {
+      const pair = oldLinks[location.hash];
+      if (pair) {
+        picked.clear();
+        for (const n of pair) picked.add(choices[n]);
+      }
+      draw();
+    }
+    window.addEventListener('hashchange', restoreLink);
+    doc.addEventListener('menuLanguage', draw);
+    restoreLink();
+  }
+  $$('.split-picker').forEach(initFruitPicker);
+
   /* ---------- menu: item sheet ---------- */
   const sheet = $('#item-sheet');
   if (sheet && typeof sheet.showModal === 'function') {   // very old phones simply keep the card as it is
@@ -337,6 +396,7 @@
     const openSheet = cardEl => {
       opener = $('.card-hit', cardEl);
       const holder = $('[data-sheet-photo]', sheet);
+      holder.dataset.kind = cardEl.dataset.kind;
       holder.replaceChildren(($('.card-photo picture', cardEl) || $('.card-photo img', cardEl)).cloneNode(true));
       $$('source,img', holder).forEach(node => { node.sizes = '(max-width: 600px) 90vw, 480px'; node.removeAttribute('loading'); });
       $('[data-sheet-title]', sheet).textContent = $('.card-name', cardEl).textContent;

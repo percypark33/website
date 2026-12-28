@@ -116,6 +116,28 @@ function tags(ctx, item) {
 
 export const CARD_SIZES = '(max-width: 599px) 39vw, (max-width: 859px) 27vw, 240px';
 
+function fruitPicker(ctx, item) {
+  const { t, site } = ctx;
+  const fruits = ['Mango', 'Strawberry', 'Lychee', 'Shine Muscat'];
+  const cents = Math.round(item.price * 100);
+  const premium = Math.round(item.premiumHalf * 100);
+  const label = value => site.showPrices ? e(money(value / 100)) : '';
+  return `<div class="split-wrap">
+    ${item.aliases.map(id => `<span id="${id}" class="split-anchor" aria-hidden="true"></span>`).join('')}
+    <div class="split-example">${card(ctx, item)}<small>${t('Photo shows Mango + Strawberry')}</small></div>
+    <div class="split-picker" data-base="${cents}" data-show="${site.showPrices ? 'yes' : 'no'}">
+      <div class="split-line"><h3 id="fruit-title">${t('Pick two different fruits')}</h3><button type="button" data-clear>${t('Reset')}</button></div>
+      <div class="fruit-grid" role="group" aria-labelledby="fruit-title">
+        ${fruits.map((fruit, index) => `<button type="button" data-fruit="${fruit}" data-extra="${index < 2 ? 0 : premium}" aria-pressed="false">
+          <span>${t(fruit)}</span><small>${index < 2 ? t('Included') : site.showPrices ? '+' + label(premium) : t('Premium fruit')}</small>
+        </button>`).join('')}
+      </div>
+      <div class="split-line split-total" role="status" aria-live="polite" aria-atomic="true"><span data-summary>${t('Starting price')}</span><strong data-total>${label(cents)}</strong></div>
+      <p class="split-note" data-fruit-note>${t('Select two fruits to see your total. Order at the counter.')}</p>
+    </div>
+  </div>`;
+}
+
 function card(ctx, item, eager = false) {
   const role = 'card';
   const { t, ta, img, site } = ctx;
@@ -510,7 +532,7 @@ ${site.strawberrySeason.length ? `<section class="group wrap season-menu" id="st
   ${groups.map(([id, label, items]) => `<section class="group wrap" id="${id}" aria-labelledby="h-${id}">
     <h2 id="h-${id}">${t(label)}</h2>
     <p class="group-lead">${t('Serves 2–4 per bowl.')} <a class="bowl-extra-link" href="#${extra.id}">${t('Add a Plain Croffle')} ${e(extraPrice)}</a></p>
-    <div class="grid">${items.map((i, n) => card(ctx, i, !site.strawberrySeason.length && id === 'menu-classic' && n < 2)).join('')}</div>
+    ${id === 'menu-half-half' ? fruitPicker(ctx, items[0]) : `<div class="grid">${items.map((i, n) => card(ctx, i, !site.strawberrySeason.length && id === 'menu-classic' && n < 2)).join('')}</div>`}
   </section>`).join('\n  ')}
   <section class="group wrap" id="single-cups" aria-labelledby="h-cups">
     <h2 id="h-cups">${t(site.cupMeta.title)}</h2>

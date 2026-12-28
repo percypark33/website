@@ -3,6 +3,25 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  'Photo shows Mango + Strawberry': '사진은 망고 + 딸기 조합입니다',
+  "Milk snow \u00b7 Pick two different fruits \u00b7 Mango, Strawberry, Lychee or Shine Muscat": "우유 눈꽃빙수 · 서로 다른 과일 두 가지 선택 · 망고, 딸기, 리치, 샤인머스캣",
+  "Mango and Strawberry come with condensed milk and mochi. Premium combinations include one vanilla scoop.": "망고와 딸기 조합에는 연유와 떡이, 프리미엄 과일이 포함된 조합에는 바닐라 아이스크림 한 스쿱이 제공됩니다.",
+  "Mango, Strawberry, Lychee or Shine Muscat": "망고, 딸기, 리치, 샤인머스캣",
+  "Premium fruit": "프리미엄 과일",
+  "Lychee or Shine Muscat, per half": "리치 또는 샤인머스캣 선택 시 각각",
+  "Pick two different fruits": "서로 다른 과일 두 가지를 고르세요",
+  "Included": "기본",
+  "Pick one more fruit": "과일 하나를 더 고르세요",
+  "Starting price": "기본 가격",
+  "Select two fruits to see your total. Order at the counter.": "과일 두 가지를 선택하면 가격이 표시됩니다. 주문은 카운터에서 해주세요.",
+  "Reset": "초기화",
+  "Half & Half": "반반 빙수",
+  "Shine Muscat": "샤인머스캣",
+  "Mango": "망고",
+  "Strawberry": "딸기",
+  "Milk snow": "우유 눈꽃빙수",
+  "Condensed milk": "연유",
+
   'Add a Plain Croffle': '플레인 크로플 추가',
   'Add a Plain Croffle to any bowl': '모든 빙수 볼에 플레인 크로플 추가',
   'Add to any bingsu bowl': '모든 빙수 볼에 추가 가능',
