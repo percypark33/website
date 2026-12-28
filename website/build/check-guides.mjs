@@ -461,6 +461,8 @@ export function checkSite(dir = ROOT) {
   const menuHtml = readPage(dir, 'menu');
   if (!menuHtml) return ['menu.html is missing, so prices cannot be checked'];
   const menu = parseMenu(menuHtml);
+  const cookieBowl = menuHtml.match(/<article\b[^>]*id="menu-item-cookies-and-cream"[^>]*>[\s\S]*?<\/article>/i)?.[0];
+  if (!cookieBowl || /brownie/i.test(cookieBowl)) errors.push('Review the Cookies and Cream Bowl ingredients against the approved recipe');
   const live = menu.items.filter(item => !item.soon);
   if (menu.items.some(item => item.name === 'Plain Croffle')) errors.push('Plain Croffle is a bowl add-on only');
   if (live.filter(item => item.category === 'classic').length < 5) errors.push('menu parse: classic bowls');
