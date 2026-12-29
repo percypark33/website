@@ -3,6 +3,8 @@
    the owner's own dictionary (designs/language.js) has it.
    Please review these lines; change any wording you would say differently. */
 export const EXTRA = {
+  "Milk Snow · Injeolmi Powder · Red Beans · Mochi · Crushed Almonds · Corn Flakes · Jollypong On Top": "우유 눈꽃빙수 · 인절미 가루 · 팥 · 모찌 · 아몬드 조각 · 콘플레이크 · 맨 위에 죠리퐁",
+  "Milk base · Whole lychee · Lychee yogurt syrup · Lychee popping boba · Coconut jelly · Toasted coconut flakes · Premium vanilla ice cream": "우유 눈꽃빙수 · 통리치 · 리치 요거트 시럽 · 리치 팝핑보바 · 코코넛 젤리 · 구운 코코넛 플레이크 · 프리미엄 바닐라 아이스크림",
   'Photo shows Mango + Strawberry': '사진은 망고 + 딸기 조합입니다',
   "Milk snow \u00b7 Pick two different fruits \u00b7 Mango, Strawberry, Lychee or Shine Muscat": "우유 눈꽃빙수 · 서로 다른 과일 두 가지 선택 · 망고, 딸기, 리치, 샤인머스캣",
   "Mango and Strawberry come with condensed milk and mochi. Premium combinations include one vanilla scoop.": "망고와 딸기 조합에는 연유와 떡이, 프리미엄 과일이 포함된 조합에는 바닐라 아이스크림 한 스쿱이 제공됩니다.",
